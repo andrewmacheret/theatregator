@@ -94,7 +94,7 @@ func (j *Job) summarize(seed *shows.Seed, st *State, list *List, problems map[st
 	if len(broken)+len(quiet)+len(lines)+len(list.unmapped) == 0 {
 		b.WriteString("\n\nNothing needs you.")
 	} else {
-		b.WriteString("\n\nTo act on any of this, paste this email into a Copilot session for andrewmacheret/seattle-shows and say what to fix or add.")
+		b.WriteString("\n\nTo act on any of this, paste this email into a Copilot session for andrewmacheret/theatregator and say what to fix or add.")
 	}
 	if err := j.Mail("Theatregator: "+c.Time.Format("January 2006")+" summary", b.String()+"\n"); err != nil {
 		return err // not marked as sent, so the next run tries again

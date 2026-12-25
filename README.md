@@ -1,10 +1,10 @@
 # Theatregator
 
-[![Test and deploy](https://github.com/andrewmacheret/seattle-shows/actions/workflows/deploy.yml/badge.svg)](https://github.com/andrewmacheret/seattle-shows/actions/workflows/deploy.yml) [![Canary](https://github.com/andrewmacheret/seattle-shows/actions/workflows/canary.yml/badge.svg)](https://github.com/andrewmacheret/seattle-shows/actions/workflows/canary.yml) [![License](https://img.shields.io/badge/license-MIT-lightgray.svg)](https://github.com/andrewmacheret/seattle-shows/blob/main/LICENSE.md)
+[![Test and deploy](https://github.com/andrewmacheret/theatregator/actions/workflows/deploy.yml/badge.svg)](https://github.com/andrewmacheret/theatregator/actions/workflows/deploy.yml) [![Canary](https://github.com/andrewmacheret/theatregator/actions/workflows/canary.yml/badge.svg)](https://github.com/andrewmacheret/theatregator/actions/workflows/canary.yml) [![License](https://img.shields.io/badge/license-MIT-lightgray.svg)](https://github.com/andrewmacheret/theatregator/blob/main/LICENSE.md)
 
 One compact list of the theatre shows around Seattle, from Tacoma to Everett, read once a day from the theatres' own sites. It covers plays, musicals, opera, dance, comedy, improv, cabaret, burlesque, circus and readings by professional, community, college and youth groups, plus the comedy clubs.
 
-Live at [andrewmacheret.com/projects/seattle-shows](https://andrewmacheret.com/projects/seattle-shows).
+Live at [andrewmacheret.com/projects/theatregator](https://andrewmacheret.com/projects/theatregator).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="www/screenshot-dark.png">
@@ -63,7 +63,7 @@ It's meant to run for years without much help:
 
 The list leaves out concerts, films, podcasts, author talks, classes and open mics. It also leaves out sites and ticket systems that don't allow programs, which is why many shows say **Tickets?**. Each show in `shows.json` lists its `sources`.
 
-If you run a theatre and something is wrong or missing, please [open an issue](https://github.com/andrewmacheret/seattle-shows/issues).
+If you run a theatre and something is wrong or missing, please [open an issue](https://github.com/andrewmacheret/theatregator/issues).
 
 ## Working on it
 
@@ -94,14 +94,14 @@ For a comedy club whose pages have a schema.org `Event` for every show, add `"ev
 
 ## Deploy
 
-Pushes to `main` run the tests, update the Lambda, copy `www/` to `s3://andrewmacheret.com/projects/seattle-shows` and clear the CloudFront cache (see `.github/workflows/deploy.yml`). The workflow signs in to AWS with GitHub OIDC using the IAM role in the `AWS_ROLE_ARN` repo variable, and reads the CloudFront distribution ID from the `CLOUDFRONT_DISTRIBUTION_ID` repo variable.
+Pushes to `main` run the tests, update the Lambda, copy `www/` to `s3://andrewmacheret.com/projects/theatregator` and clear the CloudFront cache (see `.github/workflows/deploy.yml`). The workflow signs in to AWS with GitHub OIDC using the IAM role in the `AWS_ROLE_ARN` repo variable, and reads the CloudFront distribution ID from the `CLOUDFRONT_DISTRIBUTION_ID` repo variable.
 
 ## Run your own copy
 
 Follow the [shared steps](https://github.com/andrewmacheret/andrewmacheret.com#running-your-own-copy-of-a-project) for hosting, the deploy workflow and the Lambda. Specific to this project:
 
-- Function `SeattleShows`: `provided.al2023` on arm64, 1024 MB, 15 minute timeout, reserved concurrency 1 and no async retries. A run takes about 4 minutes, so a month uses about 2% of the free tier.
-- EventBridge rule `SeattleShowsRefresh`, `cron(0 10 * * ? *)` (UTC), with no input.
+- Function `Theatregator`: `provided.al2023` on arm64, 1024 MB, 15 minute timeout, reserved concurrency 1 and no async retries. A run takes about 4 minutes, so a month uses about 2% of the free tier.
+- EventBridge rule `TheatregatorRefresh`, `cron(0 10 * * ? *)` (UTC), with no input.
 - A private bucket for the Lambda's state.
 - A [Gemini API key](https://aistudio.google.com/apikey) in an SSM SecureString parameter.
 - An SES identity to send email from.
@@ -110,7 +110,7 @@ Follow the [shared steps](https://github.com/andrewmacheret/andrewmacheret.com#r
 | Variable | What it is |
 |---|---|
 | `STATE_BUCKET` | The private bucket |
-| `SITE_BUCKET`, `SITE_PREFIX` | Where to publish, like `andrewmacheret.com` and `projects/seattle-shows/data/` |
+| `SITE_BUCKET`, `SITE_PREFIX` | Where to publish, like `andrewmacheret.com` and `projects/theatregator/data/` |
 | `GEMINI_KEY_PARAMETER` | The name of the SSM parameter |
 | `EMAIL_FROM`, `EMAIL_TO` | Addresses for the problem and summary emails |
 

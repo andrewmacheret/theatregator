@@ -14,11 +14,11 @@
 <h1>Theatregator health check</h1>
 <script>
 healthcheck([
-  { name: 'Page', url: '/projects/seattle-shows/', assets: true, contains: 'Theatregator' },
+  { name: 'Page', url: '/projects/theatregator/', assets: true, contains: 'Theatregator' },
   // index.js imports this, so assets doesn't find it
-  { name: 'Filters', url: '/projects/seattle-shows/shows.js', contains: 'export' },
+  { name: 'Filters', url: '/projects/theatregator/shows.js', contains: 'export' },
   // The Lambda publishes the list once a day
-  { name: 'Shows', url: '/projects/seattle-shows/data/shows.json', maxAgeHours: 50, json: (data) => {
+  { name: 'Shows', url: '/projects/theatregator/data/shows.json', maxAgeHours: 50, json: (data) => {
     if (data.shows.length < 100) throw new Error(`only ${data.shows.length} shows`);
     return `${data.shows.length} shows`;
   } }

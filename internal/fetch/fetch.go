@@ -22,7 +22,7 @@ import (
 )
 
 const (
-	UserAgent = "theatregator/1.0 (+https://andrewmacheret.com/projects/seattle-shows)"
+	UserAgent = "theatregator/1.0 (+https://andrewmacheret.com/projects/theatregator)"
 	agentName = "theatregator"
 	maxBody   = 16 << 20
 )
