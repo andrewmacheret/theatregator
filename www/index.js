@@ -256,6 +256,7 @@ function summary(key) {
 function drawButton(key, name, value) {
   const button = $(`${key}-button`);
   button.textContent = value || name;
+  button.dataset.name = name;
   button.setAttribute('aria-label', value ? `${name}: ${value}` : name);
   button.classList.toggle('on', Boolean(value));
 }

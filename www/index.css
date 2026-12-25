@@ -150,7 +150,9 @@ a.tix.unknown { border-color: var(--control-border); border-style: dashed; color
   #heads { display: flex; gap: .2rem; padding: 0; }
   .pair { display: contents; }
   .head, .pair .label + .head { flex: 1 0 auto; margin: 0; padding: 0 .3rem; text-align: center; }
-  .head.on, .pair .label + .head.on { flex: 1 1 0; min-width: 3rem; }
+  /* no room for what's picked, so the green says it's in use */
+  .head.on { font-size: 0; }
+  .head.on::after { content: attr(data-name) ' ▾'; font-size: .8rem; }
   .label { display: none; }
 }
 @media (max-width: 640px) {
