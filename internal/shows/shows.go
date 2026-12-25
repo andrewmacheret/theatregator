@@ -96,7 +96,7 @@ type Group struct {
 	Hints  string   `json:"hints,omitempty"`  // what to know when reading its pages
 	Pages  []string `json:"pages,omitempty"`  // where it lists its shows
 	Shows  []*Show  `json:"shows,omitempty"`  // the shows we start with
-	Unread bool     `json:"unread,omitempty"` // nobody has read its pages yet, so everything on them is new
+	Unread bool     `json:"unread,omitempty"` // added since the first list, so the job has to find its shows
 }
 
 // Same is a show that several groups list, or one group lists in parts. The first is the main record.
@@ -115,7 +115,30 @@ var seedJSON []byte
 
 func LoadSeed() (*Seed, error) {
 	s := &Seed{}
-	return s, json.Unmarshal(seedJSON, s)
+	if err := json.Unmarshal(seedJSON, s); err != nil {
+		return nil, err
+	}
+	s.Fill()
+	return s, nil
+}
+
+// Fill completes groups that were added with just a name and an address.
+func (s *Seed) Fill() {
+	for i := range s.Groups {
+		g := &s.Groups[i]
+		if !g.Unread {
+			continue
+		}
+		if g.ID == "" {
+			g.ID = Slug(g.Name)
+		}
+		if g.Kind == "" {
+			g.Kind = "group"
+		}
+		if len(g.Pages) == 0 && g.URL != "" {
+			g.Pages = []string{g.URL}
+		}
+	}
 }
 
 var (

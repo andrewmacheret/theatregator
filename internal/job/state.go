@@ -18,6 +18,9 @@ type State struct {
 	Groups   map[string]*GroupState `json:"groups"`
 	Posters  map[string]*Poster     `json:"posters"`  // by picture address
 	Problems map[string]string      `json:"problems"` // the ones already emailed, and the day they started
+	Summary  string                 `json:"summary"`  // the day of the last summary email
+	Named    map[string]string      `json:"named"`    // possible new groups already in a summary, and its day
+	AIReads  map[string]int         `json:"ai_reads"` // changes each AI model read since that summary
 }
 
 type GroupState struct {
@@ -26,12 +29,16 @@ type GroupState struct {
 	Since    string                `json:"since,omitempty"`     // the day of the oldest change nobody has read
 	Failures int                   `json:"failures,omitempty"`  // times the AI failed to read that change
 	LastRead string                `json:"last_read,omitempty"` // the last day the AI read the group
+	Found    map[string]string     `json:"found,omitempty"`     // pages we found that list its shows, and the day
+	LastShow string                `json:"last_show,omitempty"` // the last day it had a show to list
+	Quiet    string                `json:"quiet,omitempty"`     // the day a summary said it has had none for a while
 }
 
 // PageState is a page as we last understood it.
 type PageState struct {
 	Keys     []uint32 `json:"keys,omitempty"` // hashes of its lines
 	Read     string   `json:"read,omitempty"` // the last day it loaded
+	New      bool     `json:"new,omitempty"`  // we found it, so everything on it is news until it's read
 	Bad      string   `json:"bad,omitempty"`  // the first day it didn't
 	Why      string   `json:"why,omitempty"`
 	Short    int      `json:"short,omitempty"`     // runs in a row it was much shorter than usual
@@ -71,6 +78,12 @@ func loadState(s store.Store, seed *shows.Seed) (*State, error) {
 	}
 	if st.Problems == nil {
 		st.Problems = map[string]string{}
+	}
+	if st.Named == nil {
+		st.Named = map[string]string{}
+	}
+	if st.AIReads == nil {
+		st.AIReads = map[string]int{}
 	}
 	for _, g := range seed.Groups {
 		gs := st.Groups[g.ID]

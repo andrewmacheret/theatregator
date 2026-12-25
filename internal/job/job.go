@@ -42,6 +42,7 @@ type Job struct {
 	Log       func(string, ...any)
 	// StopAI is how long into the run to stop asking the AI, so there's time to publish.
 	StopAI time.Duration
+	Seed   *shows.Seed // for tests
 }
 
 // List is the file the website reads.
@@ -62,9 +63,12 @@ type PublicGroup struct {
 func (j *Job) Run() error {
 	began := j.Now()
 	c := newClock(began.In(dates.Seattle))
-	seed, err := shows.LoadSeed()
-	if err != nil {
-		return err
+	seed := j.Seed
+	if seed == nil {
+		var err error
+		if seed, err = shows.LoadSeed(); err != nil {
+			return err
+		}
 	}
 	st, err := loadState(j.State, seed)
 	if err != nil {
@@ -72,13 +76,30 @@ func (j *Job) Run() error {
 	}
 	problems := map[string]string{}
 
-	var want []string
+	var want, homes []string
 	for i := range seed.Groups {
 		g := &seed.Groups[i]
-		skipOffLimits(g, st.Groups[g.ID])
-		want = append(want, groupURLs(g, st.Groups[g.ID], c.Today)...)
+		gs := st.Groups[g.ID]
+		useFound(g, gs, c)
+		skipOffLimits(g, gs)
+		want = append(want, groupURLs(g, gs, c.Today)...)
+		if u := homePage(g); u != "" {
+			homes = append(homes, u)
+		}
 	}
 	pages := j.fetchAll(want, c.Time)
+	// Home pages come after the pages we need, since a site that refuses one page isn't asked for more.
+	homes = slices.DeleteFunc(homes, func(u string) bool { _, ok := pages[u]; return ok })
+	maps.Copy(pages, j.fetchAll(homes, c.Time))
+	var found []string
+	for i := range seed.Groups {
+		g := &seed.Groups[i]
+		for _, u := range findPages(g, st.Groups[g.ID], pages, c) {
+			j.Log("found: %s for %s", u, g.Name)
+			found = append(found, u)
+		}
+	}
+	maps.Copy(pages, j.fetchAll(found, c.Time))
 	ok := 0
 	for u, f := range pages {
 		if f.Doc != nil {
@@ -129,7 +150,7 @@ func (j *Job) Run() error {
 			j.Log("no AI calls left, %d groups wait", len(queue)-i)
 			break
 		}
-		err = j.read(g, gs, waiting[g.ID], pages, c, problems)
+		err = j.read(g, gs, waiting[g.ID], pages, c, problems, st.AIReads)
 		var refused *gemini.RejectedError
 		if errors.As(err, &refused) {
 			problems["gemini"] = err.Error()
@@ -160,7 +181,7 @@ func (j *Job) Run() error {
 	}
 	j.Log("published %d shows, %d KB", len(list.Shows), len(b)>>10)
 
-	mailErr := j.report(st, problems, c.Today)
+	mailErr := errors.Join(j.report(st, problems, c.Today), j.summarize(seed, st, list, problems, c))
 	st.Updated = c.Now
 	return errors.Join(mailErr, saveState(j.State, st))
 }
@@ -266,7 +287,7 @@ func (j *Job) fetch(u string) fetched {
 }
 
 // read asks the AI about a group's changes.
-func (j *Job) read(g *shows.Group, gs *GroupState, changes []change, pages map[string]fetched, c clock, problems map[string]string) error {
+func (j *Job) read(g *shows.Group, gs *GroupState, changes []change, pages map[string]fetched, c clock, problems map[string]string, reads map[string]int) error {
 	asked := slices.Clone(changes)
 	var docs []*page.Doc
 	var links []string
@@ -297,7 +318,9 @@ func (j *Job) read(g *shows.Group, gs *GroupState, changes []change, pages map[s
 	}
 	var did, rejected []string
 	if err == nil {
-		did, rejected, err = q.apply(r.Text, r.Model, gs, c)
+		if did, rejected, err = q.apply(r.Text, r.Model, gs, c); err == nil {
+			reads[r.Model]++
+		}
 	}
 	if err == nil && len(did) == 0 && len(rejected) > 0 {
 		err = errors.New(strings.Join(rejected, "; "))

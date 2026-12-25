@@ -295,7 +295,7 @@ func TestRead(t *testing.T) {
 	defer api.Close()
 	j := &Job{
 		Log: t.Logf, Fetch: func(string) (*fetch.Page, error) { return nil, fetch.ErrNotSaved },
-		AI: &gemini.Client{Limit: 10, Store: store.Folder(t.TempDir()), Now: func() time.Time { return noon }, Log: t.Logf, URL: api.URL + "/"},
+		AI: &gemini.Client{Limit: 10, Store: store.Folder(t.TempDir()), Now: func() time.Time { return noon }, Log: t.Logf, URL: api.URL},
 	}
 	base := []string{"Hamlet", "January 8 - 24, 2027", "Join us"}
 	news := append(slices.Clone(base), "Macbeth", "March 5 - 20, 2027")
@@ -307,7 +307,7 @@ func TestRead(t *testing.T) {
 		if len(ch) == 0 {
 			t.Fatal("the change was forgotten before it was read")
 		}
-		return j.read(s.group, s.state, ch, map[string]fetched{listing: {Doc: parse(t, news...)}}, newClock(noon), s.problems)
+		return j.read(s.group, s.state, ch, map[string]fetched{listing: {Doc: parse(t, news...)}}, newClock(noon), s.problems, map[string]int{})
 	}
 
 	reply = `{"shows":[{"title":"King Lear","page":1}]}`

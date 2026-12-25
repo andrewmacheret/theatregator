@@ -85,14 +85,14 @@ func (c *checker) check(g *shows.Group, gs *GroupState) []change {
 			gs.Pages[u] = p
 		}
 		listing := slices.Contains(g.Pages, u)
-		ls := c.load(u, p, listing)
+		ls := c.load(u, p, listing, listing && replaced(u, gs, c.pages, c.Time.Year()))
 		if ls == nil {
 			continue
 		}
 		slots[u] = reader.Slots(c.pages[u].Doc, c.Time)
 		c.countRows(g, u, p, slots[u])
 
-		if len(p.Keys) == 0 && !(g.Unread && gs.LastRead == "") {
+		if len(p.Keys) == 0 && !p.New && !(g.Unread && gs.LastRead == "") {
 			p.Keys = keysOf(ls)
 			continue
 		}
@@ -107,15 +107,31 @@ func (c *checker) check(g *shows.Group, gs *GroupState) []change {
 	return changes
 }
 
-// load returns a page's lines, or nil when it can't be used this time.
-func (c *checker) load(u string, p *PageState, listing bool) []line {
+// replaced reports whether a season's page was taken down after we found another season's.
+func replaced(u string, gs *GroupState, pages map[string]fetched, thisYear int) bool {
+	if !pages[u].Missing {
+		return false
+	}
+	if year, _ := lastYear(lastPart(u)); year > thisYear || year == 0 && gs.Found[u] == "" {
+		return false
+	}
+	for f := range gs.Found {
+		if f != u && pages[f].Doc != nil {
+			return true
+		}
+	}
+	return false
+}
+
+// load returns a page's lines, or nil when it can't be used this time. It's quiet about pages we expect to fail.
+func (c *checker) load(u string, p *PageState, listing, quiet bool) []line {
 	f := c.pages[u]
 	fail := func(why string) []line {
 		if p.Bad == "" {
 			p.Bad = c.Today
 		}
 		p.Why = why
-		if p.Read != "" && p.Bad <= c.daysAgo(badDays) {
+		if !quiet && p.Read != "" && p.Bad <= c.daysAgo(badDays) {
 			c.problems["page "+u] = fmt.Sprintf("Can't read %s since %s: %s", u, p.Bad, why)
 		}
 		return nil
@@ -229,7 +245,7 @@ func (c *checker) findGone(g *shows.Group, gs *GroupState) {
 		for _, u := range append(slices.Clone(g.Pages), s.SourceURLs...) {
 			if t, ok := text[u]; ok {
 				seen = seen || strings.Contains(t, "-"+shows.Slug(s.Title)+"-")
-			} else if !c.pages[u].Missing {
+			} else if !c.pages[u].Missing && !(gs.Found[u] != "" && gs.Pages[u].Read == "") {
 				unsure = true
 			}
 		}

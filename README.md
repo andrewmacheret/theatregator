@@ -45,12 +45,18 @@ There's no API or database. A Go Lambda (`cmd/update`) writes `shows.json` and s
 
 Every theatre's site is different, and few publish their shows in a format made for programs. So an AI agent read them all once to make the first list, which is in `internal/shows/seed.json` with the pages to watch. Then, every day, the Lambda:
 
-1. Downloads about 550 pages, waiting 2 seconds between pages on the same site.
+1. Downloads about 630 pages, waiting 2 seconds between pages on the same site.
 2. Compares each page with the last time. Most haven't changed.
 3. Asks Gemini to read the ones that did, up to 10 calls a day to stay in its free tier.
 4. Checks the answer against the page, and drops dates and links that aren't on it.
 5. Publishes the list, with copies of any new posters.
 6. Sends an email if a site stops working or a page couldn't be read, but only the first time.
+
+It's meant to run for years without much help:
+
+- It follows links on the groups' home pages to new season pages (like "2027-28 Season"), and stops reading the old ones it found when their season is over.
+- It asks Google which Gemini models exist, and switches to another free one if the one it uses is retired.
+- On the first run of each month, it emails a summary: what's still broken, which groups have had no shows for 45 days, producers named in other listings that might be new groups to add, and pages it found. New groups are never added without a person. To change how often it's sent, change `summaryMonths` in `internal/job/summary.go`.
 
 It leaves out sites and ticket systems that don't allow programs, which is why many shows say **Tickets?**. Each show in `shows.json` lists its `sources`.
 
@@ -69,7 +75,13 @@ ln -s ../out/data www/data
 python3 -m http.server --directory www
 ```
 
-To add a group, add it to `internal/shows/seed.json` with its `pages` and `"unread": true`. The next run reads it with Gemini.
+To add a group, add it to `internal/shows/seed.json` like this:
+
+```json
+{ "name": "Example Theatre", "url": "https://example.org/", "unread": true }
+```
+
+The next run looks for its show pages from there and reads them with Gemini. If it can't find them, list them in `pages`. To drop a group that closed, delete its entry.
 
 ## Deploy
 
@@ -91,7 +103,7 @@ Follow the [shared steps](https://github.com/andrewmacheret/andrewmacheret.com#r
 | `STATE_BUCKET` | The private bucket |
 | `SITE_BUCKET`, `SITE_PREFIX` | Where to publish, like `andrewmacheret.com` and `projects/seattle-shows/data/` |
 | `GEMINI_KEY_PARAMETER` | The name of the SSM parameter |
-| `EMAIL_FROM`, `EMAIL_TO` | Addresses for the problem emails |
+| `EMAIL_FROM`, `EMAIL_TO` | Addresses for the problem and summary emails |
 
 - The Lambda's role can read and write the private bucket, write to the page's `data/` folder, read the SSM parameter, send email from that address, and write its logs.
 - The deploy role can update the function's code, write to the page's folder except `data/`, and clear the CloudFront cache.
