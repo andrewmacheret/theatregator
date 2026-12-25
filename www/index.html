@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+
+<!-- open graph -->
+<meta property="og:url" content="https://andrewmacheret.com/projects/seattle-shows" />
+<meta property="og:image" content="https://andrewmacheret.com/projects/seattle-shows/screenshot.png" />
+<meta property="og:title" content="Seattle Shows" />
+<meta property="og:description" content="Every theatre show from Tacoma to Everett in one short list" />
+<meta property="og:type" content="website" />
+
+<!-- title -->
+<title>Seattle Shows</title>
+<script async src="https://andrewmacheret.com/analytics.js"></script>
+<meta name="description" content="Plays, musicals, improv, dance and more from Seattle-area theatre groups, Tacoma to Everett, in one short list you can search and filter." />
+<link rel="canonical" href="https://andrewmacheret.com/projects/seattle-shows" />
+
+<link rel="preload" href="data/shows.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="shows.js">
+<script type="module" src="index.js"></script>
+
+<!-- css -->
+<link rel="stylesheet" href="https://andrewmacheret.com/projects.css">
+<link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+<main class="app">
+  <header class="header">
+    <div class="title-row">
+      <a class="home" href="https://andrewmacheret.com/">
+        <img src="https://andrewmacheret.com/favicon.svg" alt="andrewmacheret.com" width="20" height="20">
+      </a>
+      <span class="slash" aria-hidden="true">/</span>
+      <h1>Seattle Shows</h1>
+    </div>
+    <p id="about">Theatre from Tacoma to Everett, from the groups' own sites</p>
+    <div class="found">
+      <span id="count" role="status"></span>
+      <button type="button" id="clear" aria-label="Clear filters" title="Clear filters" hidden>Clear</button>
+    </div>
+  </header>
+
+  <form id="filters" role="search">
+    <input id="q" class="box" type="search" placeholder="Search shows, groups, venues" aria-label="Search" autocomplete="off" enterkeyhint="search">
+    <div id="presets" class="group" role="group" aria-label="Dates"></div>
+    <button type="button" class="box menu-button" id="dates-button" popovertarget="dates-menu">Dates</button>
+    <button type="button" class="box menu-button" id="type-button" popovertarget="type-menu">Type</button>
+    <button type="button" class="box menu-button" id="city-button" popovertarget="city-menu">City</button>
+    <button type="button" class="box menu-button" id="group-button" popovertarget="group-menu">Group</button>
+    <select id="tickets" class="box" aria-label="Tickets">
+      <option value="">Any tickets</option>
+      <option value="left">Hide sold out</option>
+      <option value="sure">On sale for sure</option>
+    </select>
+    <button type="button" class="box" id="closing" aria-pressed="false" title="Ends within two weeks">Closing soon</button>
+    <button type="button" class="box" id="favorites" aria-pressed="false" title="Only your favorites, saved in this browser">★ Favorites</button>
+  </form>
+
+  <div id="dates-menu" class="menu" popover>
+    <label>From <input type="date" id="from"></label>
+    <label>To <input type="date" id="to"></label>
+  </div>
+  <div id="type-menu" class="menu" popover></div>
+  <div id="city-menu" class="menu" popover></div>
+  <div id="group-menu" class="menu" popover></div>
+
+  <div id="list"><p class="message">Loading&hellip;</p></div>
+  <noscript><p class="message">This page needs JavaScript to show the list.</p></noscript>
+
+  <footer class="footer">
+    <a href="https://andrewmacheret.com/">More projects</a>
+    <a href="https://github.com/andrewmacheret/seattle-shows">Source</a>
+  </footer>
+</main>
+</body>
+</html>

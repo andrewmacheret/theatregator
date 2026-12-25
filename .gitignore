@@ -1,0 +1,13 @@
+.DS_Store
+.gemini
+.cache/
+/out/
+bootstrap
+*.zip
+
+# Made by the Lambda, or copied in to work on the page
+www/data
+
+# Notes from before the first version
+/research/
+/demo/

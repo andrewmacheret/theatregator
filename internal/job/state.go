@@ -1,0 +1,98 @@
+package job
+
+import (
+	"bytes"
+	"compress/gzip"
+	"encoding/json"
+	"io"
+
+	"github.com/andrewmacheret/seattle-shows/internal/shows"
+	"github.com/andrewmacheret/seattle-shows/internal/store"
+)
+
+const stateFile = "state.json.gz"
+
+// State is what one run leaves for the next. Groups' names and pages come from the seed instead.
+type State struct {
+	Updated  string                 `json:"updated"`
+	Groups   map[string]*GroupState `json:"groups"`
+	Posters  map[string]*Poster     `json:"posters"`  // by picture address
+	Problems map[string]string      `json:"problems"` // the ones already emailed, and the day they started
+}
+
+type GroupState struct {
+	Shows    []*shows.Show         `json:"shows"`
+	Pages    map[string]*PageState `json:"pages"`
+	Since    string                `json:"since,omitempty"`     // the day of the oldest change nobody has read
+	Failures int                   `json:"failures,omitempty"`  // times the AI failed to read that change
+	LastRead string                `json:"last_read,omitempty"` // the last day the AI read the group
+}
+
+// PageState is a page as we last understood it.
+type PageState struct {
+	Keys     []uint32 `json:"keys,omitempty"` // hashes of its lines
+	Read     string   `json:"read,omitempty"` // the last day it loaded
+	Bad      string   `json:"bad,omitempty"`  // the first day it didn't
+	Why      string   `json:"why,omitempty"`
+	Short    int      `json:"short,omitempty"`     // runs in a row it was much shorter than usual
+	Rows     []string `json:"rows,omitempty"`      // the performances the ticket reader found on it
+	RowsLost int      `json:"rows_lost,omitempty"` // runs in a row most of those were missing
+}
+
+type Poster struct {
+	Name string `json:"name,omitempty"`
+	Bad  string `json:"bad,omitempty"` // the day it last failed
+}
+
+// loadState returns the last run's state, with any groups added to the seed since.
+func loadState(s store.Store, seed *shows.Seed) (*State, error) {
+	st := &State{}
+	b, err := s.Get(stateFile)
+	if err != nil {
+		return nil, err
+	}
+	if b != nil {
+		z, err := gzip.NewReader(bytes.NewReader(b))
+		if err != nil {
+			return nil, err
+		}
+		if b, err = io.ReadAll(z); err != nil {
+			return nil, err
+		}
+		if err := json.Unmarshal(b, st); err != nil {
+			return nil, err
+		}
+	}
+	if st.Groups == nil {
+		st.Groups = map[string]*GroupState{}
+	}
+	if st.Posters == nil {
+		st.Posters = map[string]*Poster{}
+	}
+	if st.Problems == nil {
+		st.Problems = map[string]string{}
+	}
+	for _, g := range seed.Groups {
+		gs := st.Groups[g.ID]
+		if gs == nil {
+			gs = &GroupState{Shows: g.Shows}
+			st.Groups[g.ID] = gs
+		}
+		if gs.Pages == nil {
+			gs.Pages = map[string]*PageState{}
+		}
+	}
+	return st, nil
+}
+
+func saveState(s store.Store, st *State) error {
+	var b bytes.Buffer
+	z := gzip.NewWriter(&b)
+	if err := json.NewEncoder(z).Encode(st); err != nil {
+		return err
+	}
+	if err := z.Close(); err != nil {
+		return err
+	}
+	return s.Put(stateFile, b.Bytes(), "application/gzip", "")
+}
