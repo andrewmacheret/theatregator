@@ -7,6 +7,24 @@
 <meta name="theme-color" content="#0b0d0c" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 
+<!-- A one-time present for ?merry=christmas. To remove it, delete this and gift.js -->
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  if (params.get('merry') !== 'christmas') return;
+  params.delete('merry');
+  history.replaceState(null, '', location.pathname + (params.size ? `?${params}` : '') + location.hash);
+  const page = document.documentElement;
+  const hide = document.createElement('style');
+  hide.textContent = '.wrapped { background: #08201a; } .wrapped body { visibility: hidden; }';
+  document.head.append(hide);
+  page.classList.add('wrapped');
+  const show = () => page.classList.remove('wrapped');
+  setTimeout(show, 5000); // in case it can't load
+  addEventListener('DOMContentLoaded', () => import(new URL('gift.js', document.baseURI)).then((gift) => gift.wrap()).catch(show));
+})();
+</script>
+
 <!-- open graph -->
 <meta property="og:url" content="https://andrewmacheret.com/projects/seattle-shows" />
 <meta property="og:image" content="https://andrewmacheret.com/projects/seattle-shows/screenshot.png" />
