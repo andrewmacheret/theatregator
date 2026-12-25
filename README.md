@@ -90,7 +90,7 @@ For a comedy club whose pages have a schema.org `Event` for every show, add `"ev
 
 - Shows added to a group in `seed.json` join the live list on the next run, once. To correct a show's types, add its id to `types` there.
 - `internal/shows/types.go` has the types and what they mean. Gemini gets those descriptions, and the page reads them from `shows.json`.
-- `internal/shows/venues.json` has each venue's name and coordinates, for the Venues list and distances. The monthly email lists venues that aren't in it.
+- `internal/shows/venues.json` has each venue's name and coordinates, for the Venue filter and distances. The monthly email lists venues that aren't in it.
 
 ## Deploy
 

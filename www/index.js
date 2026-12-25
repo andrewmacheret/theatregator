@@ -211,7 +211,8 @@ function drawFilters() {
     : filters.from ? `From ${short(filters.from)}` : filters.to ? `Until ${short(filters.to)}` : '';
   drawButton('dates', 'Dates', dates);
   drawButton('type', 'Type', summary('type'));
-  drawButton('group', 'Group', [summary('group'), summary('venue')].filter(Boolean).join(', '));
+  drawButton('group', 'Group', summary('group'));
+  drawButton('venue', 'Venue', summary('venue'));
   drawButton('tickets', 'Tickets', summary('tickets'));
   drawButton('distance', 'Distance', filters.miles ? `${filters.miles} mi` : '');
   $('clear').hidden = !formatFilters(filters) && !filters.interested && !filters.miles;
@@ -222,7 +223,7 @@ function drawFilters() {
     for (const show of shows) {
       if (matches(show, filters, context(show), key)) for (const v of valuesOf(show, from, to, now)) counts[v] = (counts[v] || 0) + 1;
     }
-    for (const option of document.querySelectorAll(`.column[data-key=${key}] .option`)) {
+    for (const option of $(`${key}-menu`).querySelectorAll('.option')) {
       const { value } = option.dataset;
       const hidden = filters.hide.includes(`${key}.${value}`);
       option.querySelector('.n').textContent = counts[value] || 0;
@@ -257,6 +258,7 @@ function drawButton(key, name, value) {
   const button = $(`${key}-button`);
   button.textContent = value || name;
   button.dataset.name = name;
+  button.title = value;
   button.setAttribute('aria-label', value ? `${name}: ${value}` : name);
   button.classList.toggle('on', Boolean(value));
 }
@@ -271,38 +273,34 @@ function draw() {
 
 const optionHtml = (key, value, id) => html`<div class="option" data-value="${value}"><label><input type="checkbox" ${about[value] && key === 'type' && html`aria-describedby="${id}"`}><span class="name ${key === 'type' && `loz ${value}`}" ${key === 'type' && html`data-about="${value}"`}>${names[key][value]}</span>${key === 'type' && html`<small class="about" id="${id}">${about[value]}</small>`}</label><span class="n"></span><button type="button" class="hide" aria-label="Hide ${names[key][value]}" title="Leave out every show with this">hide</button></div>`;
 
-/** Fills a menu with columns of [key, title, [[heading, values]]]. */
-function fillMenu(id, columns, find) {
-  const menu = $(id);
+/** Fills a menu with sections of [heading, values]. */
+function fillMenu(key, title, sections, find) {
+  const menu = $(`${key}-menu`);
   menu.innerHTML = html`${find && html`<input type="search" class="box find" placeholder="${find}" aria-label="${find}" autocomplete="off">`}
-<div class="columns">${columns.map(([key, title, sections]) => html`<section class="column" data-key="${key}" aria-label="${title}">
-<div class="column-top"><h3>${title}</h3><button type="button" class="text all">Select all</button><button type="button" class="text no-filter" title="With nothing checked, you see everything">Select none</button></div>
-${sections.map(([heading, values]) => html`<div class="options">${heading && html`<h4 class="section-head">${heading}</h4>`}${values.map((v) => optionHtml(key, v, `about-${v}`))}</div>`)}</section>`)}</div>`.text;
+<div class="menu-top"><h3>${title}</h3><button type="button" class="text all">Select all</button><button type="button" class="text no-filter" title="With nothing checked, you see everything">Select none</button></div>
+${sections.map(([heading, values]) => html`<div class="options">${heading && html`<h4 class="section-head">${heading}</h4>`}${values.map((v) => optionHtml(key, v, `about-${v}`))}</div>`)}`.text;
 
-  const keyOf = (el) => el.closest('.column').dataset.key;
-  const unhide = (key, values) => filters.hide.filter((h) => !values.some((v) => h === `${key}.${v}`));
+  const unhide = (values) => filters.hide.filter((h) => !values.some((v) => h === `${key}.${v}`));
   menu.addEventListener('change', (e) => {
     const value = e.target.closest('.option')?.dataset.value;
     if (!value) return;
-    const key = keyOf(e.target);
-    change({ [key]: check(filters[key], value, e.target.checked), hide: unhide(key, [value]) });
+    change({ [key]: check(filters[key], value, e.target.checked), hide: unhide([value]) });
   });
   menu.addEventListener('click', (e) => {
     if (!e.target.matches('button')) return;
-    const key = keyOf(e.target);
     if (e.target.matches('.hide')) {
       const { value } = e.target.closest('.option').dataset;
       const hidden = filters.hide.includes(`${key}.${value}`);
       // Hiding something and picking it can't both be on
-      change(hidden ? { hide: unhide(key, [value]) } : { [key]: filters[key][0] === '*' ? filters[key] : check(filters[key], value, false), hide: [...filters.hide, `${key}.${value}`] });
+      change(hidden ? { hide: unhide([value]) } : { [key]: filters[key][0] === '*' ? filters[key] : check(filters[key], value, false), hide: [...filters.hide, `${key}.${value}`] });
       return;
     }
     // While finding by name, these only change the ones you can see
     const on = e.target.matches('.all');
-    const options = [...e.target.closest('.column').querySelectorAll('.option')];
+    const options = [...menu.querySelectorAll('.option')];
     const seen = options.filter((o) => !o.hidden).map((o) => o.dataset.value);
     const list = seen.length === options.length ? (on ? ['*'] : []) : seen.reduce((l, v) => check(l, v, on), filters[key]);
-    change({ [key]: list, hide: unhide(key, seen) });
+    change({ [key]: list, hide: unhide(seen) });
   });
   menu.querySelector('.find')?.addEventListener('input', (e) => {
     const words = e.target.value.trim().toLowerCase();
@@ -492,16 +490,14 @@ async function start() {
   const used = new Set(shows.flatMap((s) => s.groups));
   const tags = new Set(shows.flatMap(tagsOf));
   const types = (who) => data.types.filter((t) => tags.has(t.id) && Boolean(t.who) === who).map((t) => t.id);
-  fillMenu('type-menu', [['type', 'Types', [['Kind of show', types(false)], ["Who it's for and by", types(true)]]]]);
+  fillMenu('type', 'Types', [['Kind of show', types(false)], ["Who it's for and by", types(true)]]);
   // Some venues list shows too. They go with the venues.
   const alsoVenues = new Set(data.venues.map((v) => v.home));
   const theatreGroups = data.groups.filter((g) => used.has(g.id) && !(g.kind === 'venue' && alsoVenues.has(g.id)));
   const open = new Set(shows.flatMap((s) => s.venues || []));
-  fillMenu('group-menu', [
-    ['group', 'Theatre groups', [['', theatreGroups.sort(byName).map((g) => g.id)]]],
-    ['venue', 'Venues', [['', data.venues.filter((v) => open.has(v.id)).sort(byName).map((v) => v.id)]]],
-  ], 'Find a group or venue');
-  fillMenu('tickets-menu', [['tickets', 'Tickets', [['', Object.keys(TICKETS)]]]]);
+  fillMenu('group', 'Theatre groups', [['', theatreGroups.sort(byName).map((g) => g.id)]], 'Find a group');
+  fillMenu('venue', 'Venues', [['', data.venues.filter((v) => open.has(v.id)).sort(byName).map((v) => v.id)]], 'Find a venue');
+  fillMenu('tickets', 'Tickets', [['', Object.keys(TICKETS)]]);
 
   const updated = seattleNow(new Date(data.updated)).slice(0, 10);
   $('about').textContent = `Theatre around Seattle, Tacoma to Everett, from ${used.size} groups' and venues' own sites. Updated ${dayName(updated)}.`;
