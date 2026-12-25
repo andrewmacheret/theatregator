@@ -111,7 +111,8 @@ export function soldOut(show, from, to, now) {
   return !wanted.length ? 'some' : !left ? 'yes' : left === wanted.length ? 'no' : 'some';
 }
 
-const plain = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[‘’]/g, "'").toLowerCase();
+// Ignores accents, capitals and apostrophes. "Theater" and "theatre" both become "theat", so half-typed ones match too.
+const plain = (text) => text.normalize('NFD').replace(/[\u0300-\u036f‘’']/g, '').toLowerCase().replace(/theat(er|re|e|r)/g, 'theat');
 
 export function searchText(show, groupNames) {
   return plain([show.title, show.description, show.producer, show.venue, show.city, ...tagsOf(show), ...show.groups.map((g) => groupNames[g])].filter(Boolean).join(' '));

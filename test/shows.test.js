@@ -76,6 +76,14 @@ test('the date column and section', () => {
   assert.deepEqual(column({}), ['Dates TBA', '', 'Dates to be announced']);
 });
 
+test('search ignores spelling differences in names', () => {
+  const found = (title, q) => matches({ title, types: [], groups: [], sold_out: 'unknown' }, parseFilters(`?q=${q}`), { now, text: searchText({ title, types: [], groups: [] }, {}), favorites: new Set() });
+  for (const q of ['public theatre', 'public theater', 'public theate', 'public theatr', 'public thea']) assert.ok(found('Seattle Public Theater', q), q);
+  for (const q of ['taproot theater', 'taproot theatre']) assert.ok(found('Taproot Theatre', q), q);
+  for (const q of ['childrens', "children's", 'children’s']) assert.ok(found('Seattle Children’s Theatre', q), q);
+  assert.ok(!found('Taproot Theatre', 'public theater'));
+});
+
 test('filters survive a trip through the URL, without favorites', () => {
   const query = 'q=a+%26+b&when=weekend&type=play,opera&hide=youth&city=Federal+Way&group=g,h&tickets=left&closing=1';
   assert.equal(formatFilters({ ...parseFilters(query), favorites: true }), query);
