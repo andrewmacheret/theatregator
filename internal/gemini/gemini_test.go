@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/andrewmacheret/seattle-shows/internal/store"
+	"github.com/andrewmacheret/theatregator/internal/store"
 )
 
 func TestLimits(t *testing.T) {

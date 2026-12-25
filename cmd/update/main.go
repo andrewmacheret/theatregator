@@ -24,11 +24,11 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/sesv2/types"
 	"github.com/aws/aws-sdk-go-v2/service/ssm"
 
-	"github.com/andrewmacheret/seattle-shows/internal/dates"
-	"github.com/andrewmacheret/seattle-shows/internal/fetch"
-	"github.com/andrewmacheret/seattle-shows/internal/gemini"
-	"github.com/andrewmacheret/seattle-shows/internal/job"
-	"github.com/andrewmacheret/seattle-shows/internal/store"
+	"github.com/andrewmacheret/theatregator/internal/dates"
+	"github.com/andrewmacheret/theatregator/internal/fetch"
+	"github.com/andrewmacheret/theatregator/internal/gemini"
+	"github.com/andrewmacheret/theatregator/internal/job"
+	"github.com/andrewmacheret/theatregator/internal/store"
 )
 
 const (
@@ -103,7 +103,7 @@ func onLambda(ctx context.Context) error {
 		return err
 	}
 	if err = run(ctx, cfg, mail); err != nil {
-		err = errors.Join(err, mail("Seattle Shows: the daily update failed", fmt.Sprintf("%v\n\nLog: %s\n", err, os.Getenv("AWS_LAMBDA_LOG_GROUP_NAME"))))
+		err = errors.Join(err, mail("Theatregator: the daily update failed", fmt.Sprintf("%v\n\nLog: %s\n", err, os.Getenv("AWS_LAMBDA_LOG_GROUP_NAME"))))
 	}
 	return err
 }

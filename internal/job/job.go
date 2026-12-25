@@ -14,13 +14,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/andrewmacheret/seattle-shows/internal/dates"
-	"github.com/andrewmacheret/seattle-shows/internal/fetch"
-	"github.com/andrewmacheret/seattle-shows/internal/gemini"
-	"github.com/andrewmacheret/seattle-shows/internal/page"
-	"github.com/andrewmacheret/seattle-shows/internal/posters"
-	"github.com/andrewmacheret/seattle-shows/internal/shows"
-	"github.com/andrewmacheret/seattle-shows/internal/store"
+	"github.com/andrewmacheret/theatregator/internal/dates"
+	"github.com/andrewmacheret/theatregator/internal/fetch"
+	"github.com/andrewmacheret/theatregator/internal/gemini"
+	"github.com/andrewmacheret/theatregator/internal/page"
+	"github.com/andrewmacheret/theatregator/internal/posters"
+	"github.com/andrewmacheret/theatregator/internal/shows"
+	"github.com/andrewmacheret/theatregator/internal/store"
 )
 
 const (
@@ -48,8 +48,13 @@ type Job struct {
 // List is the file the website reads.
 type List struct {
 	Updated string        `json:"updated"`
+	Types   []shows.Type  `json:"types"`
 	Groups  []PublicGroup `json:"groups"`
+	Venues  []PublicVenue `json:"venues"`
+	Towns   []shows.Town  `json:"towns"`
 	Shows   []*shows.Show `json:"shows"`
+
+	unmapped []string // venues that aren't on the map
 }
 
 type PublicGroup struct {
@@ -58,6 +63,15 @@ type PublicGroup struct {
 	URL  string `json:"url,omitempty"`
 	City string `json:"city,omitempty"`
 	Kind string `json:"kind"`
+}
+
+type PublicVenue struct {
+	ID   string  `json:"id"`
+	Name string  `json:"name"`
+	City string  `json:"city"`
+	Lat  float64 `json:"lat"`
+	Lon  float64 `json:"lon"`
+	Home string  `json:"home,omitempty"` // the group it belongs to
 }
 
 func (j *Job) Run() error {
@@ -69,6 +83,10 @@ func (j *Job) Run() error {
 		if seed, err = shows.LoadSeed(); err != nil {
 			return err
 		}
+	}
+	places, err := shows.LoadMap()
+	if err != nil {
+		return err
 	}
 	st, err := loadState(j.State, seed)
 	if err != nil {
@@ -163,7 +181,7 @@ func (j *Job) Run() error {
 		}
 	}
 
-	list := publicList(seed, st, c)
+	list := publicList(seed, places, st, c)
 	if !j.NoPosters {
 		j.posters(list, st, c)
 	}
@@ -352,7 +370,7 @@ func addresses(changes []change, now time.Time) string {
 }
 
 // publicList merges every group's shows into the file for the website.
-func publicList(seed *shows.Seed, st *State, c clock) *List {
+func publicList(seed *shows.Seed, places *shows.Map, st *State, c clock) *List {
 	byGroup := map[string][]*shows.Show{}
 	for _, g := range seed.Groups {
 		for _, s := range st.Groups[g.ID].Shows {
@@ -363,8 +381,17 @@ func publicList(seed *shows.Seed, st *State, c clock) *List {
 	}
 	list := &List{Updated: c.Time.Format(time.RFC3339), Shows: shows.Merge(seed.Groups, byGroup, seed.Same)}
 	shows.Sort(list.Shows, c.Today)
+	list.Types = slices.Concat(shows.Kinds, shows.Who)
 	has := map[string]bool{}
 	for _, s := range list.Shows {
+		for _, name := range places.Locate(s, seed.Groups) {
+			if line := name + " (" + s.Title + ")"; !slices.Contains(list.unmapped, line) {
+				list.unmapped = append(list.unmapped, line)
+			}
+		}
+		for _, id := range slices.Concat(s.Venues, s.Towns) {
+			has["at "+id] = true
+		}
 		for _, id := range s.Groups {
 			has[id] = true
 		}
@@ -386,6 +413,16 @@ func publicList(seed *shows.Seed, st *State, c clock) *List {
 	for _, g := range seed.Groups {
 		if has[g.ID] {
 			list.Groups = append(list.Groups, PublicGroup{g.ID, g.Name, g.URL, g.City, g.Kind})
+		}
+	}
+	for _, v := range places.Venues {
+		if has["at "+v.ID] {
+			list.Venues = append(list.Venues, PublicVenue{v.ID, v.Name, v.City, v.Lat, v.Lon, v.Home})
+		}
+	}
+	for _, t := range places.Towns {
+		if has["at "+t.Name] {
+			list.Towns = append(list.Towns, t)
 		}
 	}
 	return list
@@ -466,9 +503,9 @@ func (j *Job) report(st *State, problems map[string]string, today string) error 
 		now[k] = since
 	}
 	if len(fresh) > 0 {
-		subject := fmt.Sprintf("Seattle Shows: %d new problems", len(fresh))
+		subject := fmt.Sprintf("Theatregator: %d new problems", len(fresh))
 		if len(fresh) == 1 {
-			subject = "Seattle Shows: 1 new problem"
+			subject = "Theatregator: 1 new problem"
 		}
 		body := strings.Join(fresh, "\n\n")
 		if n := len(now) - len(fresh); n > 0 {

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/andrewmacheret/seattle-shows/internal/shows"
+	"github.com/andrewmacheret/theatregator/internal/shows"
 )
 
 const (
@@ -86,16 +86,17 @@ func (j *Job) summarize(seed *shows.Seed, st *State, list *List, problems map[st
 	section("Still broken", "These were emailed when they started.", broken)
 	section("Gone quiet", fmt.Sprintf("No shows for %d days. The group may have closed, moved its site or be between seasons.", quietDays), quiet)
 	section("Possible new groups", "Named in other listings, but not tracked. Many are touring acts or solo performers. Each is only mentioned once.", lines)
+	section("Places not on the map", "The distance filter uses the middle of town for these. Add them to internal/shows/venues.json.", list.unmapped)
 	section("Now also reading", "Pages the job found by itself. Nothing to do unless one looks wrong.", found)
 	if len(still) > 0 {
 		fmt.Fprintf(&b, "\n\nStill quiet from earlier summaries: %s.", strings.Join(still, ", "))
 	}
-	if len(broken)+len(quiet)+len(lines) == 0 {
+	if len(broken)+len(quiet)+len(lines)+len(list.unmapped) == 0 {
 		b.WriteString("\n\nNothing needs you.")
 	} else {
 		b.WriteString("\n\nTo act on any of this, paste this email into a Copilot session for andrewmacheret/seattle-shows and say what to fix or add.")
 	}
-	if err := j.Mail("Seattle Shows: "+c.Time.Format("January 2006")+" summary", b.String()+"\n"); err != nil {
+	if err := j.Mail("Theatregator: "+c.Time.Format("January 2006")+" summary", b.String()+"\n"); err != nil {
 		return err // not marked as sent, so the next run tries again
 	}
 	st.Summary, st.AIReads = c.Today, map[string]int{}

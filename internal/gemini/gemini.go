@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/andrewmacheret/seattle-shows/internal/store"
+	"github.com/andrewmacheret/theatregator/internal/store"
 )
 
 // Models we know do well, in the order we try them. When Google retires them, we try its others.

@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/andrewmacheret/seattle-shows/internal/fetch"
-	"github.com/andrewmacheret/seattle-shows/internal/page"
-	"github.com/andrewmacheret/seattle-shows/internal/shows"
+	"github.com/andrewmacheret/theatregator/internal/fetch"
+	"github.com/andrewmacheret/theatregator/internal/page"
+	"github.com/andrewmacheret/theatregator/internal/shows"
 )
 
 const (

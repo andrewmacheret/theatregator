@@ -28,14 +28,14 @@
 <!-- open graph -->
 <meta property="og:url" content="https://andrewmacheret.com/projects/seattle-shows" />
 <meta property="og:image" content="https://andrewmacheret.com/projects/seattle-shows/screenshot.png" />
-<meta property="og:title" content="Seattle Shows" />
-<meta property="og:description" content="Every theatre show from Tacoma to Everett in one short list" />
+<meta property="og:title" content="Theatregator" />
+<meta property="og:description" content="Every theatre show around Seattle, from Tacoma to Everett, in one short list" />
 <meta property="og:type" content="website" />
 
 <!-- title -->
-<title>Seattle Shows</title>
+<title>Theatregator</title>
 <script async src="https://andrewmacheret.com/analytics.js"></script>
-<meta name="description" content="Plays, musicals, improv, dance and more from Seattle-area theatre groups, Tacoma to Everett, in one short list you can search and filter." />
+<meta name="description" content="Plays, musicals, comedy, dance and more from Seattle-area theatre groups, Tacoma to Everett, in one short list you can search and filter." />
 <link rel="canonical" href="https://andrewmacheret.com/projects/seattle-shows" />
 
 <link rel="preload" href="data/shows.json" as="fetch" crossorigin>
@@ -55,38 +55,65 @@
         <img src="https://andrewmacheret.com/favicon.svg" alt="andrewmacheret.com" width="20" height="20">
       </a>
       <span class="slash" aria-hidden="true">/</span>
-      <h1>Seattle Shows</h1>
+      <h1>Theatregator</h1>
+      <svg class="gator" viewBox="0 0 76 32" aria-hidden="true">
+        <path class="skin" d="M75 9c-6 0-9 5-14 6-2-4-7-6-12-6-4 0-7 1-10 2-1-4-7-5-9-1-4 1-7 3-11 4C13 15 7 14 2 15c-2 1-2 4 0 5l22 2c3 1 6 2 8 4l-1 4h6l1-3h12l1 3h6l-1-6c8-1 15-6 19-15z"/>
+        <path class="ridge" d="m41 11 3-3 2 2 3-3 2 3 3-2 2 4 4-2 1 5"/>
+        <path class="teeth" d="m4 20 1.5 3L7 20.4l1.500 3 1.500-2.800 1.500 3 1.500-2.700 1.500 3 1.500-2.700 1.500 3 1.500-2.700"/>
+        <circle class="eye" cx="34" cy="11" r="1.700"/>
+        <path class="mouth" d="M3 18.500c8 1 16-1 24 1"/>
+      </svg>
     </div>
-    <p id="about">Theatre from Tacoma to Everett, from the groups' own sites</p>
+    <p id="about">Theatre around Seattle, Tacoma to Everett, from the groups' own sites</p>
     <div class="found">
       <span id="count" role="status"></span>
-      <button type="button" id="clear" aria-label="Clear filters" title="Clear filters" hidden>Clear</button>
+      <button type="button" id="clear" class="text" aria-label="Clear filters" title="Clear filters" hidden>Clear</button>
     </div>
   </header>
 
   <form id="filters" role="search">
     <input id="q" class="box" type="search" placeholder="Search shows, groups" aria-label="Search" autocomplete="off" enterkeyhint="search">
-    <div id="presets" class="group" role="group" aria-label="Dates"></div>
-    <button type="button" class="box menu-button" id="dates-button" popovertarget="dates-menu">Dates</button>
-    <button type="button" class="box menu-button" id="type-button" popovertarget="type-menu">Type</button>
-    <button type="button" class="box menu-button" id="city-button" popovertarget="city-menu">City</button>
-    <button type="button" class="box menu-button" id="group-button" popovertarget="group-menu">Group</button>
-    <select id="tickets" class="box" aria-label="Tickets">
-      <option value="">Any tickets</option>
-      <option value="left">Hide sold out</option>
-      <option value="sure">On sale for sure</option>
-    </select>
+    <div id="presets" class="group" role="group" aria-label="Quick dates"></div>
     <button type="button" class="box" id="closing" aria-pressed="false" title="Ends within two weeks">Closing soon</button>
-    <button type="button" class="box" id="favorites" aria-pressed="false" title="Only your favorites, saved in this browser">★ Favorites</button>
+    <button type="button" class="box" id="interested" aria-pressed="false" title="Only the shows you starred, saved in this browser">★ Interested</button>
   </form>
+
+  <div id="heads" role="group" aria-label="Filters">
+    <button type="button" class="head" id="dates-button" popovertarget="dates-menu">Dates</button>
+    <div class="pair">
+      <span class="label">Show</span>
+      <button type="button" class="head" id="type-button" popovertarget="type-menu">Type</button>
+    </div>
+    <div class="pair">
+      <button type="button" class="head" id="group-button" popovertarget="group-menu">Group</button>
+      <button type="button" class="head" id="distance-button" popovertarget="distance-menu">Distance</button>
+    </div>
+    <span class="label price">Price</span>
+    <button type="button" class="head" id="tickets-button" popovertarget="tickets-menu">Tickets</button>
+  </div>
 
   <div id="dates-menu" class="menu" popover>
     <label>From <input type="date" id="from"></label>
     <label>To <input type="date" id="to"></label>
+    <button type="button" class="text" id="any-dates">Any dates</button>
   </div>
   <div id="type-menu" class="menu" popover></div>
-  <div id="city-menu" class="menu" popover></div>
   <div id="group-menu" class="menu" popover></div>
+  <div id="distance-menu" class="menu" popover>
+    <form id="place-form">
+      <input id="place" class="box" type="text" placeholder="Your address" aria-label="Your address" autocomplete="street-address" enterkeyhint="search">
+      <button type="button" class="box" id="locate" aria-label="Use my location" title="Use my location">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+      </button>
+      <button type="submit" class="box">Set</button>
+    </form>
+    <p id="place-status" role="status"></p>
+    <div id="miles" class="options" role="radiogroup" aria-label="Distance"></div>
+    <p class="fine">Straight-line miles. Shows without a known place always stay in. Your address is saved only in this browser. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> looks it up.</p>
+    <button type="button" class="text" id="forget" hidden>Forget my address</button>
+  </div>
+  <div id="tickets-menu" class="menu" popover></div>
+  <div id="tip" popover="manual" role="tooltip"></div>
 
   <div id="list"><p class="message">Loading&hellip;</p></div>
   <noscript><p class="message">This page needs JavaScript to show the list.</p></noscript>

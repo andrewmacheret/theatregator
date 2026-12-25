@@ -22,8 +22,8 @@ import (
 )
 
 const (
-	UserAgent = "seattle-shows/1.0 (+https://andrewmacheret.com/projects/seattle-shows)"
-	agentName = "seattle-shows"
+	UserAgent = "theatregator/1.0 (+https://andrewmacheret.com/projects/seattle-shows)"
+	agentName = "theatregator"
 	maxBody   = 16 << 20
 )
 

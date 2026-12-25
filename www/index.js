@@ -1,8 +1,9 @@
-import { LOZENGES, PRESETS, NO_TIMES, clock, citiesOf, dateRange, dayName, formatFilters, isOver, mapUrl, matches, parseFilters, places, price, searchText, seattleNow, soldOut, tagsOf, upcoming, weekdayName, when } from './shows.js';
+import { CHOICES, FILTER_KEYS, MILES, NO_TIMES, PRESETS, TICKETS, USUAL_MILES, check, clock, dateRange, dayName, formatFilters, isChecked, isOver, mapUrl, matches, milesText, nearest, parseFilters, places, price, searchText, seattleNow, soldOut, tagsOf, upcoming, weekdayName, when } from './shows.js';
 
 const $ = (id) => document.getElementById(id);
-const FILTERS_KEY = 'seattle-shows-filters';
-const FAVORITES_KEY = 'seattle-shows-favorites';
+const FILTERS_KEY = 'theatregator-filters';
+const INTERESTED_KEY = 'theatregator-interested';
+const PLACE_KEY = 'theatregator-place';
 
 /* ---- safe HTML: everything put in a template is escaped, unless it came from another template ---- */
 
@@ -20,15 +21,26 @@ function load(key) {
 function save(key, value) {
   try { localStorage.setItem(key, value); } catch { /* not saved */ }
 }
-function loadFavorites() {
-  try { return new Set(JSON.parse(load(FAVORITES_KEY)) || []); } catch { return new Set(); }
+function loadInterested() {
+  try { return new Set(JSON.parse(load(INTERESTED_KEY)) || []); } catch { return new Set(); }
+}
+/** Where the visitor said they are: { label, lat, lon, miles }. */
+function loadPlace() {
+  try {
+    const saved = JSON.parse(load(PLACE_KEY));
+    return Number.isFinite(saved?.lat) && Number.isFinite(saved?.lon) ? saved : null;
+  } catch { return null; }
 }
 
-let favorites = loadFavorites();
+let interested = loadInterested();
+let place = loadPlace();
 let now = seattleNow();
 let shows = [];
 let groups = {};
-let groupNames = {};
+let names = { type: {}, group: {}, venue: {}, tickets: TICKETS };
+let about = {}; // what each type means
+let spots = {}; // where each venue and town is
+let miles = new Map();
 let texts = new Map();
 let rows = new Map();
 
@@ -36,9 +48,10 @@ let rows = new Map();
 
 function startFilters() {
   const fromUrl = parseFilters(location.search);
-  if (formatFilters(fromUrl)) return { ...fromUrl, favorites: Boolean(history.state?.favorites) };
+  // Someone else's link shows what they saw, so it leaves out what only this browser knows
+  if (formatFilters(fromUrl)) return { ...fromUrl, interested: Boolean(history.state?.interested), miles: (place && history.state?.miles) || 0 };
   const saved = load(FILTERS_KEY) || '';
-  const filters = { ...parseFilters(saved), favorites: new URLSearchParams(saved).get('favorites') === '1' };
+  const filters = { ...parseFilters(saved), interested: new URLSearchParams(saved).get('interested') === '1', miles: place?.miles || 0 };
   if (filters.to && filters.to < now.slice(0, 10)) filters.from = filters.to = '';
   return filters;
 }
@@ -47,15 +60,16 @@ let filters = startFilters();
 function remember() {
   const query = formatFilters(filters);
   const others = new URLSearchParams(location.search);
-  for (const key of ['q', 'when', 'from', 'to', 'type', 'hide', 'city', 'group', 'tickets', 'closing']) others.delete(key);
+  for (const key of FILTER_KEYS) others.delete(key);
   const search = [query, others.toString()].filter(Boolean).join('&');
-  history.replaceState({ favorites: filters.favorites }, '', location.pathname + (search && `?${search}`) + location.hash);
-  save(FILTERS_KEY, [query, filters.favorites && 'favorites=1'].filter(Boolean).join('&'));
+  history.replaceState({ interested: filters.interested, miles: filters.miles }, '', location.pathname + (search && `?${search}`) + location.hash);
+  save(FILTERS_KEY, [query, filters.interested && 'interested=1'].filter(Boolean).join('&'));
 }
 
 function change(changes) {
   filters = { ...filters, ...changes };
   remember();
+  if ('miles' in changes && place) save(PLACE_KEY, JSON.stringify(place = { ...place, miles: filters.miles }));
   draw();
 }
 
@@ -88,13 +102,16 @@ function rowHtml(show, from, to) {
   const status = soldOut(show, from, to, now);
   const [label, tip] = BUTTONS[status];
   const url = webUrl(show.ticket_url) || webUrl(show.show_url);
-  const saved = favorites.has(show.id);
+  const saved = interested.has(show.id);
+  const far = miles.get(show.id);
+  const away = Number.isFinite(far) && milesText(far);
+  const where = at.length ? at.flatMap((a, i) => (i ? ['; ', a] : [a])) : [show.city];
   return html`<summary>
-<button type="button" class="star" aria-label="Favorite ${show.title}" aria-pressed="${saved}"></button>
+<button type="button" class="star" aria-label="Interested in ${show.title}" title="Interested" aria-pressed="${saved}"></button>
 <span class="thumb">${show.poster ? html`<img src="data/posters/${show.poster}-s.jpg" alt="" loading="lazy">` : html`<b aria-hidden="true">${show.title.replace(/^[^\p{L}\p{N}]+/u, '').slice(0, 1)}</b>`}</span>
-<span class="when"><b>${top}</b><small title="${below}"><span class="${below === NO_TIMES ? 'later' : ''}">${below}</span><span class="phone">${by}</span></small></span>
-<span class="what"><span class="t"><b title="${show.title}">${show.title}</b>${tagsOf(show).map((t) => html`<i class="loz ${t}">${t}</i>`)}</span><small>${show.description}</small></span>
-<span class="who"><b title="${by}">${by}</b><small>${at.length ? at.flatMap((a, i) => (i ? ['; ', a] : [a])) : show.city}</small></span>
+<span class="when"><b>${top}</b><small title="${below}"><span class="${below === NO_TIMES ? 'later' : ''}">${below}</span><span class="phone">${[away, by].filter(Boolean).join(' · ')}</span></small></span>
+<span class="what"><span class="t"><b title="${show.title}">${show.title}</b>${tagsOf(show).map((t) => html`<i class="loz ${t}" data-about="${t}">${t}</i>`)}</span><small>${show.description}</small></span>
+<span class="who"><b title="${by}">${by}</b><small>${away && html`<span class="away">${away}</span> · `}${where}</small></span>
 <span class="price" title="${show.price}">${price(show.price)}</span>
 ${url ? html`<a class="tix ${status}" href="${url}" target="_blank" rel="noopener" title="${tip}">${label}</a>` : html`<span class="tix"></span>`}
 </summary>`;
@@ -114,7 +131,7 @@ function detailsHtml(show) {
   if (show.price) facts.push(['Price', show.price]);
   const sources = show.sources.map((s) => {
     const url = s.urls.find((u) => webUrl(u) && !/\/api\/|\.json|\.ics/.test(u)) || webUrl(show.show_url);
-    const name = groupNames[s.group] || s.group;
+    const name = names.group[s.group] || s.group;
     return url ? link(url, name) : name;
   });
   facts.push(['Source', html`${sources.flatMap((s, i) => (i ? [', ', s] : [s]))}${show.checked && html` <span class="note">(read ${dayName(show.checked)})</span>`}`]);
@@ -169,8 +186,8 @@ function drawList() {
   if (!nodes.length) {
     const message = document.createElement('p');
     message.className = 'message';
-    message.textContent = filters.favorites && !favorites.size
-      ? 'No favorites yet. Click the ☆ on a show to add one.'
+    message.textContent = filters.interested && !interested.size
+      ? 'Nothing here yet. Click the ☆ on a show that interests you.'
       : 'No shows match these filters.';
     nodes.push(message);
   }
@@ -178,43 +195,62 @@ function drawList() {
   $('count').textContent = found.length === shows.length ? `${shows.length} shows` : `${found.length} of ${shows.length} shows`;
 }
 
-const context = (show) => ({ now, text: texts.get(show.id), favorites });
+const context = (show) => ({ now, text: texts.get(show.id), interested, miles: miles.get(show.id) });
 
 function drawFilters() {
   if ($('q').value.trim() !== filters.q) $('q').value = filters.q;
   for (const button of $('presets').children) button.setAttribute('aria-pressed', button.value === filters.when && !(filters.from || filters.to));
   $('from').value = filters.from;
   $('to').value = filters.to;
-  $('tickets').value = filters.tickets;
-  $('tickets').classList.toggle('on', Boolean(filters.tickets));
   $('closing').setAttribute('aria-pressed', filters.closing);
-  $('favorites').setAttribute('aria-pressed', filters.favorites);
+  $('interested').setAttribute('aria-pressed', filters.interested);
 
   const today = now.slice(0, 10);
   const short = (day) => dayName(day, today);
   const dates = filters.from && filters.to ? (filters.from === filters.to ? short(filters.from) : `${short(filters.from)} – ${short(filters.to)}`)
     : filters.from ? `From ${short(filters.from)}` : filters.to ? `Until ${short(filters.to)}` : '';
   drawButton('dates', 'Dates', dates);
-  const names = (list, name = (v) => v) => (list.length > 2 ? `${list.length} picked` : list.map(name).join(', '));
-  drawButton('type', 'Type', [names(filters.type), filters.hide.length && `not ${names(filters.hide)}`].filter(Boolean).join(', '));
-  drawButton('city', 'City', names(filters.city));
-  drawButton('group', 'Group', names(filters.group, (id) => groupNames[id] || id));
-  $('clear').hidden = !formatFilters(filters) && !filters.favorites;
+  drawButton('type', 'Type', summary('type'));
+  drawButton('group', 'Group', [summary('group'), summary('venue')].filter(Boolean).join(', '));
+  drawButton('tickets', 'Tickets', summary('tickets'));
+  drawButton('distance', 'Distance', filters.miles ? `${filters.miles} mi` : '');
+  $('clear').hidden = !formatFilters(filters) && !filters.interested && !filters.miles;
 
-  for (const [key, valuesOf] of [['type', tagsOf], ['city', citiesOf], ['group', (s) => s.groups]]) {
+  for (const [key, valuesOf] of Object.entries(CHOICES)) {
     const counts = {};
+    const [from, to] = dateRange(filters, today);
     for (const show of shows) {
-      if (matches(show, filters, context(show), key)) for (const v of valuesOf(show)) counts[v] = (counts[v] || 0) + 1;
+      if (matches(show, filters, context(show), key)) for (const v of valuesOf(show, from, to, now)) counts[v] = (counts[v] || 0) + 1;
     }
-    for (const option of $(`${key}-menu`).querySelectorAll('.option')) {
+    for (const option of document.querySelectorAll(`.column[data-key=${key}] .option`)) {
       const { value } = option.dataset;
+      const hidden = filters.hide.includes(`${key}.${value}`);
       option.querySelector('.n').textContent = counts[value] || 0;
       option.classList.toggle('none', !counts[value]);
-      option.querySelector('input').checked = filters[key].includes(value);
-      option.querySelector('.hide')?.setAttribute('aria-pressed', filters.hide.includes(value));
+      option.classList.toggle('off', hidden);
+      option.querySelector('input').checked = !hidden && isChecked(filters[key], value);
+      option.querySelector('.hide').setAttribute('aria-pressed', hidden);
     }
-    $(`${key}-menu`).querySelector('.any').disabled = !filters[key].length && !(key === 'type' && filters.hide.length);
   }
+
+  const near = shows.filter((s) => matches(s, filters, context(s), 'miles')).map((s) => miles.get(s.id) ?? 0);
+  for (const option of $('miles').children) {
+    const most = Number(option.dataset.value);
+    const input = option.querySelector('input');
+    input.checked = most === filters.miles;
+    input.disabled = !place;
+    option.querySelector('.n').textContent = !place && most ? '' : near.filter((m) => !most || m <= most).length;
+  }
+  $('forget').hidden = !place;
+}
+
+/** What a menu's button says when it's in use, like "play, opera" or "not youth". */
+function summary(key) {
+  const list = (ids) => (ids.length > 2 ? ids.length : ids.map((id) => names[key][id] || id).join(', '));
+  const all = filters[key][0] === '*';
+  const only = all ? [] : filters[key];
+  const not = [...(all ? filters[key].slice(1).map((v) => v.slice(1)) : []), ...filters.hide.filter((h) => h.startsWith(`${key}.`)).map((h) => h.slice(key.length + 1))];
+  return [only.length && `${list(only)}${only.length > 2 ? ' picked' : ''}`, not.length && `not ${list([...new Set(not)])}`].filter(Boolean).join(', ');
 }
 
 function drawButton(key, name, value) {
@@ -227,62 +263,163 @@ function drawButton(key, name, value) {
 function draw() {
   drawFilters();
   drawList();
+  placeOpenMenu();
 }
 
 /* ---- filter menus ---- */
 
-const optionHtml = (key, value, name, className) => html`<div class="option" data-value="${value}"><label><input type="checkbox"> <span class="${className}">${name}</span></label>${key === 'type' && html`<button type="button" class="hide" aria-label="Hide ${name}">hide</button>`}<span class="n"></span></div>`;
+const optionHtml = (key, value, id) => html`<div class="option" data-value="${value}"><label><input type="checkbox" ${about[value] && key === 'type' && html`aria-describedby="${id}"`}><span class="name ${key === 'type' && `loz ${value}`}" ${key === 'type' && html`data-about="${value}"`}>${names[key][value]}</span>${key === 'type' && html`<small class="about" id="${id}">${about[value]}</small>`}</label><span class="n"></span><button type="button" class="hide" aria-label="Hide ${names[key][value]}" title="Leave out every show with this">hide</button></div>`;
 
-function fillMenu(key, sections, search) {
-  const menu = $(`${key}-menu`);
-  menu.innerHTML = html`<div class="menu-top">${search && html`<input type="search" class="box find" placeholder="Find a group" aria-label="Find a group" autocomplete="off">`}<button type="button" class="any">Any ${key}</button></div>
-${sections.map(([title, options]) => html`<section>${title && html`<h3 class="section-head">${title}</h3>`}<div class="options">${options.map((o) => optionHtml(key, ...o))}</div></section>`)}`.text;
+/** Fills a menu with columns of [key, title, [[heading, values]]]. */
+function fillMenu(id, columns, find) {
+  const menu = $(id);
+  menu.innerHTML = html`${find && html`<input type="search" class="box find" placeholder="${find}" aria-label="${find}" autocomplete="off">`}
+<div class="columns">${columns.map(([key, title, sections]) => html`<section class="column" data-key="${key}" aria-label="${title}">
+<div class="column-top"><h3>${title}</h3><button type="button" class="text all">Select all</button><button type="button" class="text no-filter" title="With nothing checked, you see everything">Select none</button></div>
+${sections.map(([heading, values]) => html`<div class="options">${heading && html`<h4 class="section-head">${heading}</h4>`}${values.map((v) => optionHtml(key, v, `about-${v}`))}</div>`)}</section>`)}</div>`.text;
 
+  const keyOf = (el) => el.closest('.column').dataset.key;
+  const unhide = (key, values) => filters.hide.filter((h) => !values.some((v) => h === `${key}.${v}`));
   menu.addEventListener('change', (e) => {
     const value = e.target.closest('.option')?.dataset.value;
-    if (value) toggle(key, value);
+    if (!value) return;
+    const key = keyOf(e.target);
+    change({ [key]: check(filters[key], value, e.target.checked), hide: unhide(key, [value]) });
   });
   menu.addEventListener('click', (e) => {
-    if (e.target.matches('.any')) change({ [key]: [], ...(key === 'type' && { hide: [] }) });
-    if (e.target.matches('.hide')) toggle('hide', e.target.closest('.option').dataset.value);
+    if (!e.target.matches('button')) return;
+    const key = keyOf(e.target);
+    if (e.target.matches('.hide')) {
+      const { value } = e.target.closest('.option').dataset;
+      const hidden = filters.hide.includes(`${key}.${value}`);
+      // Hiding something and picking it can't both be on
+      change(hidden ? { hide: unhide(key, [value]) } : { [key]: filters[key][0] === '*' ? filters[key] : check(filters[key], value, false), hide: [...filters.hide, `${key}.${value}`] });
+      return;
+    }
+    // While finding by name, these only change the ones you can see
+    const on = e.target.matches('.all');
+    const options = [...e.target.closest('.column').querySelectorAll('.option')];
+    const seen = options.filter((o) => !o.hidden).map((o) => o.dataset.value);
+    const list = seen.length === options.length ? (on ? ['*'] : []) : seen.reduce((l, v) => check(l, v, on), filters[key]);
+    change({ [key]: list, hide: unhide(key, seen) });
   });
   menu.querySelector('.find')?.addEventListener('input', (e) => {
     const words = e.target.value.trim().toLowerCase();
-    for (const option of menu.querySelectorAll('.option')) option.hidden = !option.querySelector('label').textContent.toLowerCase().includes(words);
-    for (const section of menu.querySelectorAll('section')) section.hidden = !section.querySelector('.option:not([hidden])');
+    for (const option of menu.querySelectorAll('.option')) option.hidden = !option.querySelector('.name').textContent.toLowerCase().includes(words);
   });
 }
 
-function toggle(key, value) {
-  const on = filters[key].includes(value);
-  const changes = { [key]: on ? filters[key].filter((v) => v !== value) : [...filters[key], value] };
-  // Showing only a type and hiding it can't both be on
-  const other = { type: 'hide', hide: 'type' }[key];
-  if (other) changes[other] = filters[other].filter((v) => v !== value);
-  change(changes);
-}
+let placeOpenMenu = () => {};
 
 function placeMenus() {
   for (const menu of document.querySelectorAll('.menu')) {
     const button = $(menu.id.replace('menu', 'button'));
-    const place = () => {
+    const put = () => {
       const box = button.getBoundingClientRect();
       const space = document.documentElement.clientWidth - menu.offsetWidth - 8;
       menu.style.left = `${Math.max(8, Math.min(box.left, space))}px`;
       menu.style.top = `${box.bottom + 4}px`;
       menu.style.maxHeight = `${Math.max(200, window.innerHeight - box.bottom - 16)}px`;
     };
-    menu.addEventListener('toggle', (e) => {
-      if (e.newState === 'open') {
-        place();
-        addEventListener('resize', place);
-        addEventListener('scroll', place);
-      } else {
-        removeEventListener('resize', place);
-        removeEventListener('scroll', place);
+    // The toggle event comes after the menu is first painted, so waiting for it makes the menu jump
+    menu.addEventListener('beforetoggle', (e) => {
+      if (e.newState !== 'open') {
+        removeEventListener('resize', put);
+        removeEventListener('scroll', put);
+        if (placeOpenMenu === put) placeOpenMenu = () => {}; // unless another menu is opening
+        return;
       }
+      placeOpenMenu = put;
+      requestAnimationFrame(put);
+      addEventListener('resize', put);
+      addEventListener('scroll', put);
     });
   }
+}
+
+/* ---- what a type means, when you point at it ---- */
+
+function explainTypes() {
+  const tip = $('tip');
+  let shown;
+  let timer;
+  const show = (el) => {
+    if (el === shown) return;
+    clearTimeout(timer);
+    shown = el;
+    if (tip.matches(':popover-open')) tip.hidePopover();
+    if (!el || !about[el.dataset.about]) return;
+    timer = setTimeout(() => {
+      if (!el.isConnected) return;
+      tip.textContent = about[el.dataset.about];
+      tip.showPopover();
+      const box = el.getBoundingClientRect();
+      const width = document.documentElement.clientWidth - tip.offsetWidth - 8;
+      const beside = el.closest('.menu')?.getBoundingClientRect().right + 6; // so it doesn't cover the next option
+      const below = box.bottom + 6 + tip.offsetHeight < window.innerHeight;
+      tip.style.left = `${beside <= width ? beside : Math.max(8, Math.min(box.left, width))}px`;
+      tip.style.top = `${beside <= width ? box.top - 6 : below ? box.bottom + 6 : box.top - tip.offsetHeight - 6}px`;
+    }, 150);
+  };
+  const find = (el) => el.closest?.('[data-about]') || el.closest?.('.option')?.querySelector('[data-about]');
+  document.addEventListener('pointerover', (e) => show(e.pointerType === 'mouse' ? find(e.target) : null));
+  document.addEventListener('focusin', (e) => show(e.target.matches(':focus-visible') ? find(e.target) : null));
+  addEventListener('scroll', () => show(null), { capture: true, passive: true });
+}
+
+/* ---- distance. The address stays in this browser, apart from looking it up ---- */
+
+function measure() {
+  miles = new Map(shows.map((s) => [s.id, nearest(s, spots, place)]));
+}
+
+function setPlace(found) {
+  const most = found ? place?.miles || USUAL_MILES : 0;
+  place = found;
+  if (!found) save(PLACE_KEY, '');
+  measure();
+  $('place').value = place?.label || '';
+  change({ miles: most });
+}
+
+const say = (text) => { $('place-status').textContent = text; };
+
+/** Looks an address up with OpenStreetMap, which allows one search at a time when a person asks. */
+async function lookUp(address) {
+  const query = new URLSearchParams({ q: address, format: 'jsonv2', limit: 1, countrycodes: 'us', viewbox: '-124.8,49.1,-120,45.5', bounded: 1 });
+  const response = await fetch(`https://nominatim.openstreetmap.org/search?${query}`);
+  if (!response.ok) throw new Error(`the address search returned ${response.status}`);
+  const [found] = await response.json();
+  return found && { label: address, lat: Number(found.lat), lon: Number(found.lon) };
+}
+
+function listenForPlace() {
+  $('miles').innerHTML = html`${[0, ...MILES].map((m) => html`<div class="option" data-value="${m}"><label><input type="radio" name="miles" value="${m}"><span class="name">${m ? `Within ${m} miles` : 'Any distance'}</span></label><span class="n"></span></div>`)}`.text;
+  $('miles').addEventListener('change', (e) => change({ miles: Number(e.target.value) }));
+  $('place').value = place?.label || '';
+  $('place-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const address = $('place').value.trim();
+    if (!address) { say(''); setPlace(null); return; }
+    say('Looking…');
+    try {
+      const found = await lookUp(address);
+      if (found) setPlace(found);
+      say(found ? '' : "Couldn't find that address. Try adding the city.");
+    } catch (err) {
+      console.error(err);
+      say("Couldn't look that up. Try again in a minute.");
+    }
+  });
+  $('locate').addEventListener('click', () => {
+    if (!navigator.geolocation) { say("This browser can't share its location."); return; }
+    say('Finding you…');
+    navigator.geolocation.getCurrentPosition(({ coords }) => {
+      setPlace({ label: 'My location', lat: coords.latitude, lon: coords.longitude });
+      say('');
+    }, (err) => say(err.code === err.PERMISSION_DENIED ? 'Location is blocked for this page. You can type an address instead.' : "Couldn't find your location. You can type an address instead."), { timeout: 15000, maximumAge: 600000 });
+  });
+  $('forget').addEventListener('click', () => { say(''); setPlace(null); });
 }
 
 /* ---- events ---- */
@@ -295,11 +432,11 @@ function listen() {
   for (const key of ['from', 'to']) $(key).addEventListener('change', (e) => change({ when: '', [key]: e.target.value }));
   $('filters').addEventListener('submit', (e) => { e.preventDefault(); $('q').blur(); });
   $('q').addEventListener('input', (e) => change({ q: e.target.value.trim() }));
-  $('tickets').addEventListener('change', (e) => change({ tickets: e.target.value }));
+  $('any-dates').addEventListener('click', () => change({ when: '', from: '', to: '' }));
   $('closing').addEventListener('click', () => change({ closing: !filters.closing }));
-  $('favorites').addEventListener('click', () => change({ favorites: !filters.favorites }));
+  $('interested').addEventListener('click', () => change({ interested: !filters.interested }));
   $('clear').addEventListener('click', () => {
-    change({ ...parseFilters(''), favorites: false });
+    change({ ...parseFilters(''), interested: false, miles: 0 });
     $('q').focus({ preventScroll: true });
   });
 
@@ -308,14 +445,14 @@ function listen() {
     if (!star) return;
     e.preventDefault(); // don't open the row
     const { id } = star.closest('.show').dataset;
-    favorites = loadFavorites(); // another tab may have changed them
-    if (!favorites.delete(id)) favorites.add(id);
-    save(FAVORITES_KEY, JSON.stringify([...favorites]));
-    if (filters.favorites) draw();
-    else star.setAttribute('aria-pressed', favorites.has(id));
+    interested = loadInterested(); // another tab may have changed them
+    if (!interested.delete(id)) interested.add(id);
+    save(INTERESTED_KEY, JSON.stringify([...interested]));
+    if (filters.interested) draw();
+    else star.setAttribute('aria-pressed', interested.has(id));
   });
   addEventListener('storage', (e) => {
-    if (e.key === FAVORITES_KEY) { favorites = loadFavorites(); draw(); }
+    if (e.key === INTERESTED_KEY) { interested = loadInterested(); draw(); }
   });
   // Back on a tab that was left open: drop shows that have started since
   document.addEventListener('visibilitychange', () => {
@@ -332,24 +469,41 @@ const byName = (a, b) => a.name.replace(/^The /, '').localeCompare(b.name.replac
 
 async function start() {
   listen();
+  listenForPlace();
   placeMenus();
+  explainTypes();
   const response = await fetch('data/shows.json');
   if (!response.ok) throw new Error(`shows.json returned ${response.status}`);
   const data = await response.json();
   groups = Object.fromEntries(data.groups.map((g) => [g.id, g]));
-  groupNames = Object.fromEntries(data.groups.map((g) => [g.id, g.name]));
+  about = Object.fromEntries(data.types.map((t) => [t.id, t.about]));
+  names = {
+    type: Object.fromEntries(data.types.map((t) => [t.id, t.id])),
+    group: Object.fromEntries(data.groups.map((g) => [g.id, g.name])),
+    venue: Object.fromEntries(data.venues.map((v) => [v.id, v.name])),
+    tickets: TICKETS,
+  };
+  spots = Object.fromEntries([...data.towns.map((t) => [t.name, t]), ...data.venues.map((v) => [v.id, v])]);
   shows = data.shows.filter((s) => !isOver(s, now));
-  texts = new Map(shows.map((s) => [s.id, searchText(s, groupNames)]));
+  texts = new Map(shows.map((s) => [s.id, searchText(s, names)]));
+  measure();
 
   const used = new Set(shows.flatMap((s) => s.groups));
-  const kinds = (kind) => data.groups.filter((g) => used.has(g.id) && (g.kind === 'venue') === (kind === 'venue')).sort(byName).map((g) => [g.id, g.name]);
   const tags = new Set(shows.flatMap(tagsOf));
-  fillMenu('type', [['', LOZENGES.filter((t) => tags.has(t)).map((t) => [t, t, `loz ${t}`])]]);
-  fillMenu('city', [['', [...new Set(shows.flatMap(citiesOf))].sort().map((c) => [c, c])]]);
-  fillMenu('group', [['Theatre groups', kinds('group')], ['Venues', kinds('venue')]], true);
+  const types = (who) => data.types.filter((t) => tags.has(t.id) && Boolean(t.who) === who).map((t) => t.id);
+  fillMenu('type-menu', [['type', 'Types', [['Kind of show', types(false)], ["Who it's for and by", types(true)]]]]);
+  // Some venues list shows too. They go with the venues.
+  const alsoVenues = new Set(data.venues.map((v) => v.home));
+  const theatreGroups = data.groups.filter((g) => used.has(g.id) && !(g.kind === 'venue' && alsoVenues.has(g.id)));
+  const open = new Set(shows.flatMap((s) => s.venues || []));
+  fillMenu('group-menu', [
+    ['group', 'Theatre groups', [['', theatreGroups.sort(byName).map((g) => g.id)]]],
+    ['venue', 'Venues', [['', data.venues.filter((v) => open.has(v.id)).sort(byName).map((v) => v.id)]]],
+  ], 'Find a group or venue');
+  fillMenu('tickets-menu', [['tickets', 'Tickets', [['', Object.keys(TICKETS)]]]]);
 
   const updated = seattleNow(new Date(data.updated)).slice(0, 10);
-  $('about').textContent = `Theatre from Tacoma to Everett, from ${used.size} groups' and venues' own sites. Updated ${dayName(updated)}.`;
+  $('about').textContent = `Theatre around Seattle, Tacoma to Everett, from ${used.size} groups' and venues' own sites. Updated ${dayName(updated)}.`;
   remember();
   draw();
 }

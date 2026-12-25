@@ -5,9 +5,10 @@ import (
 	"compress/gzip"
 	"encoding/json"
 	"io"
+	"slices"
 
-	"github.com/andrewmacheret/seattle-shows/internal/shows"
-	"github.com/andrewmacheret/seattle-shows/internal/store"
+	"github.com/andrewmacheret/theatregator/internal/shows"
+	"github.com/andrewmacheret/theatregator/internal/store"
 )
 
 const stateFile = "state.json.gz"
@@ -30,6 +31,7 @@ type GroupState struct {
 	Failures int                   `json:"failures,omitempty"`  // times the AI failed to read that change
 	LastRead string                `json:"last_read,omitempty"` // the last day the AI read the group
 	Found    map[string]string     `json:"found,omitempty"`     // pages we found that list its shows, and the day
+	Seeded   []string              `json:"seeded,omitempty"`    // the seed's shows it has been given
 	LastShow string                `json:"last_show,omitempty"` // the last day it had a show to list
 	Quiet    string                `json:"quiet,omitempty"`     // the day a summary said it has had none for a while
 }
@@ -51,7 +53,8 @@ type Poster struct {
 	Bad  string `json:"bad,omitempty"` // the day it last failed
 }
 
-// loadState returns the last run's state, with any groups added to the seed since.
+// loadState returns the last run's state, with any groups and shows added to the seed since, and its
+// corrections to shows' types.
 func loadState(s store.Store, seed *shows.Seed) (*State, error) {
 	st := &State{}
 	b, err := s.Get(stateFile)
@@ -88,8 +91,26 @@ func loadState(s store.Store, seed *shows.Seed) (*State, error) {
 	for _, g := range seed.Groups {
 		gs := st.Groups[g.ID]
 		if gs == nil {
-			gs = &GroupState{Shows: g.Shows}
+			gs = &GroupState{}
 			st.Groups[g.ID] = gs
+		}
+		for _, s := range g.Shows {
+			if slices.Contains(gs.Seeded, s.ID) {
+				continue
+			}
+			gs.Seeded = append(gs.Seeded, s.ID)
+			if i := slices.IndexFunc(gs.Shows, func(o *shows.Show) bool { return o.ID == s.ID }); i < 0 {
+				gs.Shows = append(gs.Shows, s)
+			} else if gs.Shows[i].End == "" {
+				gs.Shows[i].End = s.End
+			}
+		}
+		for _, s := range gs.Shows {
+			types := s.Types
+			if t := seed.Types[s.ID]; t != nil {
+				types = t
+			}
+			s.SetTypes(types)
 		}
 		if gs.Pages == nil {
 			gs.Pages = map[string]*PageState{}

@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/andrewmacheret/seattle-shows/internal/page"
-	"github.com/andrewmacheret/seattle-shows/internal/reader"
-	"github.com/andrewmacheret/seattle-shows/internal/shows"
+	"github.com/andrewmacheret/theatregator/internal/page"
+	"github.com/andrewmacheret/theatregator/internal/reader"
+	"github.com/andrewmacheret/theatregator/internal/shows"
 )
 
 const (
@@ -64,6 +64,10 @@ func groupURLs(g *shows.Group, gs *GroupState, today string) []string {
 
 // check updates a group's shows from its pages, and returns the pages with news that needs reading.
 func (c *checker) check(g *shows.Group, gs *GroupState) []change {
+	if g.Events != "" {
+		c.readEvents(g, gs)
+		return nil
+	}
 	gs.Shows = slices.DeleteFunc(gs.Shows, func(s *shows.Show) bool {
 		return s.Over(c.daysAgo(keepOver)) || s.Last() == "" && s.Gone > keepOver
 	})

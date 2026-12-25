@@ -1,32 +1,35 @@
-# Seattle Shows
+# Theatregator
 
 [![Test and deploy](https://github.com/andrewmacheret/seattle-shows/actions/workflows/deploy.yml/badge.svg)](https://github.com/andrewmacheret/seattle-shows/actions/workflows/deploy.yml) [![Canary](https://github.com/andrewmacheret/seattle-shows/actions/workflows/canary.yml/badge.svg)](https://github.com/andrewmacheret/seattle-shows/actions/workflows/canary.yml) [![License](https://img.shields.io/badge/license-MIT-lightgray.svg)](https://github.com/andrewmacheret/seattle-shows/blob/main/LICENSE.md)
 
-One compact list of the theatre shows around Seattle, from Tacoma to Everett, read once a day from the theatres' own sites. It covers plays, musicals, opera, dance, improv, cabaret, circus and readings by professional, community, college and youth groups.
+One compact list of the theatre shows around Seattle, from Tacoma to Everett, read once a day from the theatres' own sites. It covers plays, musicals, opera, dance, comedy, improv, cabaret, burlesque, circus and readings by professional, community, college and youth groups, plus the comedy clubs.
 
 Live at [andrewmacheret.com/projects/seattle-shows](https://andrewmacheret.com/projects/seattle-shows).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="www/screenshot-dark.png">
-  <img alt="Seattle Shows, with a row of filters above a list of shows, one thin row each" src="www/screenshot.png">
+  <img alt="Theatregator, with a row of filters above a list of shows, one thin row each" src="www/screenshot.png">
 </picture>
 
 ## Using it
 
 - Each show is one row, sorted by its next performance. Click a row for a bigger poster, the full description, the performances we know about and links to where the information came from.
 - **Tickets?** means we don't know whether it's sold out. The link goes to the theatre's site, which will tell you.
-- Filter by words, dates, type, city, group, tickets, or **Closing soon** (within two weeks). In the Type menu, check a type to see only that, or press **hide** to leave it out.
+- The column headings are filters. In their menus, check what you want to see, or press **hide** to leave out every show with that. With nothing checked, you see everything. **Select all** is a quick way to start when you want to uncheck a few.
+- Point at a type to see what it means. Cabaret is a set of acts in a nightclub setting, and burlesque is striptease as theatre. **Other** means the theatre hasn't said what kind of show it is yet.
+- For distance, type an address or press the location button. Shows within 15 miles in a straight line stay, along with any we can't place. The address is saved only in your browser, and [Nominatim](https://nominatim.org/) (OpenStreetMap) looks it up.
+- **Closing soon** shows what ends within two weeks.
 - The filters are in the URL, so you can share or bookmark them. If the URL has none, the page starts with the ones you used last.
-- The star saves a favorite in your browser. Favorites are never in the URL.
+- The star marks a show you're interested in. Those, your address and the distance stay in your browser, never in the URL.
 
 | URL parameter | Values |
 |---|---|
 | `q` | Words to search for |
 | `when` | `today`, `weekend`, `week` (7 days) or `month` (30 days) |
 | `from`, `to` | `YYYY-MM-DD`, instead of `when` |
-| `type`, `hide` | Types to show or leave out, like `play,musical` |
-| `city`, `group` | Cities or groups to show |
-| `tickets` | `left` (not known to be sold out) or `sure` (on sale when last checked) |
+| `type`, `group`, `venue` | What to show, like `play,musical`. `*,-play` is everything but plays |
+| `tickets` | `on-sale`, `some-left`, `sold-out` or `unknown`, in the same way |
+| `hide` | What to leave out, like `type.youth,venue.paramount-theatre` |
 | `closing` | `1` |
 
 ## How it works
@@ -45,7 +48,7 @@ There's no API or database. A Go Lambda (`cmd/update`) writes `shows.json` and s
 
 Every theatre's site is different, and few publish their shows in a format made for programs. So an AI agent read them all once to make the first list, which is in `internal/shows/seed.json` with the pages to watch. Then, every day, the Lambda:
 
-1. Downloads about 630 pages, waiting 2 seconds between pages on the same site.
+1. Downloads about 650 pages, waiting 2 seconds between pages on the same site.
 2. Compares each page with the last time. Most haven't changed.
 3. Asks Gemini to read the ones that did, up to 10 calls a day to stay in its free tier.
 4. Checks the answer against the page, and drops dates and links that aren't on it.
@@ -58,7 +61,7 @@ It's meant to run for years without much help:
 - It asks Google which Gemini models exist, and switches to another free one if the one it uses is retired.
 - On the first run of each month, it emails a summary: what's still broken, which groups have had no shows for 45 days, producers named in other listings that might be new groups to add, and pages it found. New groups are never added without a person. To change how often it's sent, change `summaryMonths` in `internal/job/summary.go`.
 
-It leaves out sites and ticket systems that don't allow programs, which is why many shows say **Tickets?**. Each show in `shows.json` lists its `sources`.
+The list leaves out concerts, films, podcasts, author talks, classes and open mics. It also leaves out sites and ticket systems that don't allow programs, which is why many shows say **Tickets?**. Each show in `shows.json` lists its `sources`.
 
 If you run a theatre and something is wrong or missing, please [open an issue](https://github.com/andrewmacheret/seattle-shows/issues).
 
@@ -82,6 +85,12 @@ To add a group, add it to `internal/shows/seed.json` like this:
 ```
 
 The next run looks for its show pages from there and reads them with Gemini. If it can't find them, list them in `pages`. To drop a group that closed, delete its entry.
+
+For a comedy club whose pages have a schema.org `Event` for every show, add `"events": "comedy"` and its `pages`. The Lambda then copies the events without Gemini.
+
+- Shows added to a group in `seed.json` join the live list on the next run, once. To correct a show's types, add its id to `types` there.
+- `internal/shows/types.go` has the types and what they mean. Gemini gets those descriptions, and the page reads them from `shows.json`.
+- `internal/shows/venues.json` has each venue's name and coordinates, for the Venues list and distances. The monthly email lists venues that aren't in it.
 
 ## Deploy
 

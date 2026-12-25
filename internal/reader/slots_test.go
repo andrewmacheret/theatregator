@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/andrewmacheret/seattle-shows/internal/dates"
-	"github.com/andrewmacheret/seattle-shows/internal/page"
-	"github.com/andrewmacheret/seattle-shows/internal/shows"
+	"github.com/andrewmacheret/theatregator/internal/dates"
+	"github.com/andrewmacheret/theatregator/internal/page"
+	"github.com/andrewmacheret/theatregator/internal/shows"
 )
 
 var today = time.Date(2026, 12, 24, 0, 0, 0, 0, dates.Seattle)

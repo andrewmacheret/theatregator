@@ -20,11 +20,6 @@ const (
 	Yes     = "yes"
 )
 
-// Types are the kinds of show people can filter by.
-var Types = []string{"play", "musical", "opera", "dance", "improv", "sketch", "cabaret", "burlesque", "circus", "puppetry", "family", "reading", "touring", "other"}
-
-var PerformedBy = []string{"professional", "community", "college", "youth"}
-
 type Source struct {
 	Group string   `json:"group"`
 	URLs  []string `json:"urls"`
@@ -62,6 +57,8 @@ type Show struct {
 
 	// Only on a merged record
 	Groups  []string `json:"groups,omitempty"`
+	Venues  []string `json:"venues,omitempty"` // ids of the venues we know
+	Towns   []string `json:"towns,omitempty"`  // where it is when we don't
 	Sources []Source `json:"sources,omitempty"`
 	Poster  string   `json:"poster,omitempty"`
 	Checked string   `json:"checked,omitempty"` // the last day all its pages could be read
@@ -97,6 +94,7 @@ type Group struct {
 	Pages  []string `json:"pages,omitempty"`  // where it lists its shows
 	Shows  []*Show  `json:"shows,omitempty"`  // the shows we start with
 	Unread bool     `json:"unread,omitempty"` // added since the first list, so the job has to find its shows
+	Events string   `json:"events,omitempty"` // its pages list every show in event data, all of this type, so the AI isn't needed
 }
 
 // Same is a show that several groups list, or one group lists in parts. The first is the main record.
@@ -106,8 +104,9 @@ type Same struct {
 }
 
 type Seed struct {
-	Groups []Group `json:"groups"`
-	Same   []Same  `json:"same"`
+	Groups []Group             `json:"groups"`
+	Same   []Same              `json:"same"`
+	Types  map[string][]string `json:"types"` // corrections, by show id
 }
 
 //go:embed seed.json

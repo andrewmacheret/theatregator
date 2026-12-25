@@ -1,4 +1,4 @@
-module github.com/andrewmacheret/seattle-shows
+module github.com/andrewmacheret/theatregator
 
 go 1.27.5
 

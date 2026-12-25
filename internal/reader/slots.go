@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/andrewmacheret/seattle-shows/internal/dates"
-	"github.com/andrewmacheret/seattle-shows/internal/page"
-	"github.com/andrewmacheret/seattle-shows/internal/shows"
+	"github.com/andrewmacheret/theatregator/internal/dates"
+	"github.com/andrewmacheret/theatregator/internal/page"
+	"github.com/andrewmacheret/theatregator/internal/shows"
 )
 
 // Slot is one performance on a ticket page and whether there are tickets left.

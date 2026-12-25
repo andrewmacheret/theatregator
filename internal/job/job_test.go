@@ -11,12 +11,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/andrewmacheret/seattle-shows/internal/dates"
-	"github.com/andrewmacheret/seattle-shows/internal/fetch"
-	"github.com/andrewmacheret/seattle-shows/internal/gemini"
-	"github.com/andrewmacheret/seattle-shows/internal/page"
-	"github.com/andrewmacheret/seattle-shows/internal/shows"
-	"github.com/andrewmacheret/seattle-shows/internal/store"
+	"github.com/andrewmacheret/theatregator/internal/dates"
+	"github.com/andrewmacheret/theatregator/internal/fetch"
+	"github.com/andrewmacheret/theatregator/internal/gemini"
+	"github.com/andrewmacheret/theatregator/internal/page"
+	"github.com/andrewmacheret/theatregator/internal/shows"
+	"github.com/andrewmacheret/theatregator/internal/store"
 )
 
 const listing = "https://troupe.org/shows"

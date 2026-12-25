@@ -2079,6 +2079,50 @@
       "https://www.edmondscenterforthearts.org/events/healing/",
       "https://eventcartel.com/events/theater/healing-15770-edmonds-WA-edmonds-center-for-the-arts-tickets-15770"
      ]
+    },
+    {
+     "id": "edmonds-center-for-the-arts--max-galkin-celebrating-50",
+     "title": "Max Galkin: Celebrating 50",
+     "start": "2027-02-02",
+     "end": "2027-02-02",
+     "performances": [
+      "2027-02-02T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "Edmonds Center for the Arts",
+     "city": "Edmonds",
+     "show_url": "https://www.edmondscenterforthearts.org/events/max-galkin-celebrating-50/?1801598400",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.edmondscenterforthearts.org/events/"
+     ]
+    },
+    {
+     "id": "edmonds-center-for-the-arts--sergey-orlov-stand-up",
+     "title": "Sergey Orlov Stand-Up",
+     "start": "2027-05-09",
+     "end": "2027-05-09",
+     "performances": [
+      "2027-05-09T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "Edmonds Center for the Arts",
+     "city": "Edmonds",
+     "show_url": "https://www.edmondscenterforthearts.org/events/sergey-orlov-stand-up/?1809892800",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.edmondscenterforthearts.org/events/"
+     ]
     }
    ]
   },
@@ -5046,6 +5090,126 @@
       "https://tickets.venuepilot.com/e/babylon-burlesque-hard-candy-a-kinky-christmas-spectacular-2026-12-26-the-rabbit-box-theatre-seattle-6f5d7f",
       "https://tickets.venuepilot.com/e/babylon-burlesque-hard-candy-a-kinky-christmas-spectacular-2026-12-27-the-rabbit-box-theatre-seattle-64a452"
      ]
+    },
+    {
+     "id": "the-rabbit-box--the-setup-a-comedy-showcase",
+     "title": "The Setup: A Comedy Showcase",
+     "start": "2026-12-31",
+     "end": "2026-12-31",
+     "performances": [
+      "2026-12-31T19:30"
+     ],
+     "performances_complete": true,
+     "venue": "The Rabbit Box Theatre",
+     "city": "Seattle",
+     "price": "$55",
+     "description": "Ring in 2027 with a night of stand-up at Seattle’s Rabbit Box Theatre, the hidden speakeasy-style room tucked inside Pike Place Market.",
+     "image": "https://images.squarespace-cdn.com/content/v1/61aa99f150d66370047bc15a/1798088442490-UWB7TRY4DYF8PNZM1GIO/TheSetup_NYE_2026_SEA_RabbitBox_NYE_DRAFT_1080x1080.jpg",
+     "show_url": "https://www.therabbitboxseattle.com/events/rhzn1m9fa63ugbbxgwtzpb07xa8iqx",
+     "sold_out": "unknown",
+     "types": [
+      "comedy"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.therabbitboxseattle.com/events"
+     ]
+    },
+    {
+     "id": "the-rabbit-box--jack-grady",
+     "title": "Jack Grady",
+     "start": "2027-01-01",
+     "end": "2027-01-02",
+     "performances": [
+      "2027-01-01T19:00",
+      "2027-01-02T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Rabbit Box Theatre",
+     "city": "Seattle",
+     "price": "$20-$25",
+     "description": "Jack Grady is a comedy magician whose chaotic, unpredictable style has earned him a cult following and millions of fans across the internet.",
+     "image": "https://images.squarespace-cdn.com/content/v1/61aa99f150d66370047bc15a/1788478042300-GVDDKY7X4GIH49LLUVCD/Jack%252BGrady%252BPress%252BPhoto%252B%25281%2529.jpg",
+     "show_url": "https://www.therabbitboxseattle.com/events/jack-grady-new-year-shows",
+     "sold_out": "unknown",
+     "types": [
+      "variety",
+      "comedy"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.therabbitboxseattle.com/events"
+     ]
+    },
+    {
+     "id": "the-rabbit-box--lore-door-a-comedy-gameshow",
+     "title": "Lore Door: A Comedy Gameshow",
+     "start": "2027-01-16",
+     "end": "2027-01-16",
+     "performances": [
+      "2027-01-16T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Rabbit Box Theatre",
+     "city": "Seattle",
+     "price": "$15-$20",
+     "description": "Seattle’s wildest comedy game show returns! Your hosts, Spencer Earl and Riley Urbano, search the city for people with the craziest lore, put them up on stage, and have comedians guess - \"who did what?\"",
+     "image": "https://images.squarespace-cdn.com/content/v1/61aa99f150d66370047bc15a/1797975622180-R8EFX8JT6HMRM13LWXTX/IMG_3899+copy.jpeg",
+     "show_url": "https://www.therabbitboxseattle.com/events/lore-door-a-comedy-gameshow",
+     "sold_out": "unknown",
+     "types": [
+      "comedy"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.therabbitboxseattle.com/events"
+     ]
+    },
+    {
+     "id": "the-rabbit-box--jessica-michelle-singleton",
+     "title": "Jessica Michelle Singleton",
+     "start": "2027-01-29",
+     "end": "2027-01-29",
+     "performances": [
+      "2027-01-29T19:30"
+     ],
+     "performances_complete": true,
+     "venue": "The Rabbit Box Theatre",
+     "city": "Seattle",
+     "description": "Comedian Jessica Michelle Singleton is a powerhouse of comedy in a teeny tiny package - known for her high energy, overly honest, and always silly performances.",
+     "image": "https://images.squarespace-cdn.com/content/v1/61aa99f150d66370047bc15a/1792630774684-FPZ5XJVBOE4MSSMN5DKT/JMS%2BStandup%2B2025.jpg",
+     "show_url": "https://www.therabbitboxseattle.com/events/jessica-michelle-singleton",
+     "sold_out": "unknown",
+     "types": [
+      "comedy"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.therabbitboxseattle.com/events"
+     ]
+    },
+    {
+     "id": "the-rabbit-box--janet-mcnamara",
+     "title": "Janet McNamara",
+     "start": "2027-03-13",
+     "end": "2027-03-13",
+     "performances": [
+      "2027-03-13T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Rabbit Box Theatre",
+     "city": "Seattle",
+     "description": "Janet McNamara is a Boston-bred comedian now based in New York City, where she recently became a regular at The Comedy Cellar following the viral success of her debut special, Not Smart Enough.",
+     "image": "https://images.squarespace-cdn.com/content/v1/61aa99f150d66370047bc15a/1797638319531-9M3JIV8EHBGWWHF4T5VW/DZZ7XUEX6RG5FOYZLGDEPCJVVI.png",
+     "show_url": "https://www.therabbitboxseattle.com/events/janet-mcnamara",
+     "sold_out": "unknown",
+     "types": [
+      "comedy"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.therabbitboxseattle.com/events"
+     ]
     }
    ]
   },
@@ -6389,11 +6553,14 @@
    "tags": [
     "touring"
    ],
-   "hints": "Coverage is partial: the site refused further requests partway through, so the Broadway and Performing Arts Series pages and some show pages were not read; seattle.broadway.com returned 403. Fetch it slowly. Hadestown's end date is unknown. The season page names 'Kidd Pivot – Revisor' (dance) with no date, so it has no record. JSON-LD InStock is not a reliable signal: SIX shows InStock while its text says tickets go on sale later. Beauty and the Beast on Dec 24 is 1:00pm on the calendar but 6:30pm on the events list; I recorded the calendar time. SIX open-caption show is written 'Sunday, Apr. 26', but Sunday is Apr 25. The two Lucy Darling shows are comedy-magic variety, a judgement call.",
+   "hints": "The wp-json pages list every event, newest first, but most are concerts, which don't belong. Skip podcasts, lectures and films too. Comedians do belong. seattle.broadway.com returned 403. The season page names 'Kidd Pivot – Revisor' (dance) with no date, so it has no record. JSON-LD InStock is not a reliable signal: SIX shows InStock while its text says tickets go on sale later. Beauty and the Beast on Dec 24 is 1:00pm on the calendar but 6:30pm on the events list; I recorded the calendar time. SIX open-caption show is written 'Sunday, Apr. 26', but Sunday is Apr 25. The two Lucy Darling shows are comedy-magic variety, a judgement call.",
    "pages": [
     "https://www.stgpresents.org/calendar/",
     "https://www.stgpresents.org/events/",
-    "https://www.stgpresents.org/"
+    "https://www.stgpresents.org/",
+    "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt",
+    "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt",
+    "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=3&mec_category_exclude=234,173&_fields=title,link,excerpt"
    ],
    "shows": [
     {
@@ -6527,7 +6694,8 @@
      "performed_by": "professional",
      "source_urls": [
       "https://www.stgpresents.org/"
-     ]
+     ],
+     "end": "2027-01-24"
     },
     {
      "id": "seattle-theatre-group--six",
@@ -6555,6 +6723,1385 @@
      "source_urls": [
       "https://www.stgpresents.org/",
       "https://www.stgpresents.org/events/six/"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--nurse-john",
+     "title": "Nurse John",
+     "start": "2027-01-16",
+     "end": "2027-01-16",
+     "performances": [
+      "2027-01-16T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Paramount Theatre",
+     "city": "Seattle",
+     "description": "John Dela Cruz, widely recognized by fans around the globe as Nurse John, is a stand-up comedian born in the Philippines and now based in Los Angeles, CA. An actual nurse by profession turned viral…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/11/Nurse-John-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/nurse-john/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--tim-dillon",
+     "title": "Tim Dillon",
+     "start": "2027-01-23",
+     "end": "2027-01-23",
+     "performances": [
+      "2027-01-23T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Moore Theatre",
+     "city": "Seattle",
+     "description": "Tim Dillon is a stand-up comedian, writer, and actor known for his no-holds-barred humor and incisive social commentary. His podcast, The Tim Dillon Show , averages well over a million viewers a week…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/10/Tim-Dillon-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/tim-dillon/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--the-red-hot-floor-show",
+     "title": "The Red Hot Floor Show",
+     "start": "2027-01-25",
+     "end": "2027-01-25",
+     "performances": [
+      "2027-01-25T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "description": "Sultry Music! Spicy Comedy! And a little mischief… Astro Lab Productions invites you to slip on your best cocktail attire, grab a loved one, and join us for The Red Hot Floor Show at the Neptune…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/12/The-Red-Hot-Floor-Show-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/the-red-hot-floor-show/",
+     "sold_out": "unknown",
+     "types": [
+      "variety",
+      "comedy"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--the-surge-an-ode-to-sinead-oconnor-by-sonya-tayeh",
+     "title": "The Surge: An Ode to Sinead O’Connor by Sonya Tayeh",
+     "start": "2027-01-26",
+     "end": "2027-01-26",
+     "performances": [
+      "2027-01-26T19:30"
+     ],
+     "performances_complete": true,
+     "venue": "The 5th Avenue Theatre",
+     "city": "Seattle",
+     "description": "Tony award-winning choreographer and director Sonya Tayeh brings her singular vision to a new dance work set to the music of Sinéad O’Connor. Fierce, unflinching and tender, The Surge: An Ode to…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/06/TheSurge-2627-showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/the-surge-an-ode-to-sinead-oconnor-by-sonya-tayeh/",
+     "sold_out": "unknown",
+     "types": [
+      "dance",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=3&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--jeff-arcuri",
+     "title": "Jeff Arcuri",
+     "start": "2027-01-29",
+     "end": "2027-01-30",
+     "venue": "The Moore Theatre",
+     "city": "Seattle",
+     "description": "As seen on The Late Show with Stephen Colbert. His debut comedy special Nice To Meet You premieres on Netflix in July 2026.",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/06/Jeff-Arcuri-2026-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/jeff-arcuri/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=3&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--ray-lau",
+     "title": "Ray Lau",
+     "start": "2027-01-30",
+     "end": "2027-01-30",
+     "performances": [
+      "2027-01-30T18:30",
+      "2027-01-30T21:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "description": "Ray Lau is a Cantonese American stand-up comedian known for his unique blend of playful storytelling and sharp, relatable humor. His work has reached millions online, resonating with audiences for…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/05/Ray-Lau-2026-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/ray-lau/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=3&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--blippi",
+     "title": "Blippi",
+     "start": "2027-02-02",
+     "end": "2027-02-02",
+     "performances": [
+      "2027-02-02T18:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Moore Theatre",
+     "city": "Seattle",
+     "description": "Get ready to see the world more curiously, because Blippi is coming to your hometown in the all-new Be Like Blippi Tour ! Join Blippi and Meekah live on stage for a one-of-a-kind interactive…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/09/Blippi-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/blippi/",
+     "sold_out": "unknown",
+     "types": [
+      "musical",
+      "family",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--jason-cheny",
+     "title": "Jason Cheny",
+     "start": "2027-02-06",
+     "end": "2027-02-06",
+     "performances": [
+      "2027-02-06T15:30",
+      "2027-02-06T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "description": "Jason Cheny is a Taiwanese American stand up comedian based in Los Angeles. His upcoming Hulu half-hour special, produced by Kevin Hart and Hartbeat, premieres January 2027. Named one of Forbes Top…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/09/Jason-Cheny-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/jason-cheny/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--aaron-chen",
+     "title": "Aaron Chen",
+     "start": "2027-02-13",
+     "end": "2027-02-13",
+     "performances": [
+      "2027-02-13T19:00",
+      "2027-02-13T21:30"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/09/Aaron-Chen-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/aaron-chen/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--charlie-berens",
+     "title": "Charlie Berens",
+     "start": "2027-02-19",
+     "end": "2027-02-19",
+     "performances": [
+      "2027-02-19T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Moore Theatre",
+     "city": "Seattle",
+     "description": "CHARLIE BERENS is Wisconsin’s most popular stand-up comedian and he’s best known for creating feel-good, Midwest-focused comedy like his popular local news series “The Manitowoc Minute,” his two…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/09/Charlie-Berens-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/charlie-berens/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--dave-attell",
+     "title": "Dave Attell",
+     "start": "2027-02-20",
+     "end": "2027-02-20",
+     "performances": [
+      "2027-02-20T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Moore Theatre",
+     "city": "Seattle",
+     "description": "Dave Attell is one of the most influential and flat-out funniest stand-ups alive. His Netflix special, HOT CROSS BUNS, premiered to huge numbers and rave reviews, reminding everyone why he’s a…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/11/Dave-Attell-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/dave-attell/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--sesame-street-live",
+     "title": "Sesame Street Live",
+     "start": "2027-02-23",
+     "end": "2027-02-23",
+     "performances": [
+      "2027-02-23T18:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Moore Theatre",
+     "city": "Seattle",
+     "description": "Elmo’s Got the Moves will have kids and parents alike out of their seats and dancing along with Elmo and his Sesame Street friends as they move and groove to fan-favorite songs, including “Sunny…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/09/Sesame-Street-Live-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/sesame-street-live/",
+     "sold_out": "unknown",
+     "types": [
+      "musical",
+      "family",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--franco-escamilla",
+     "title": "Franco Escamilla",
+     "start": "2027-02-27",
+     "end": "2027-02-27",
+     "performances": [
+      "2027-02-27T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Paramount Theatre",
+     "city": "Seattle",
+     "description": "¡Prepárate para El Juicio más divertido de tu vida! Franco Escamilla regresa con todo a los escenarios para presentar su espectacular nuevo show “El Juicio”. En esta ocasión, El Máximo Tribunal de la…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/09/Franco-Escamilla-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/franco-escamilla/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--dustin-nickerson",
+     "title": "Dustin Nickerson",
+     "start": "2027-02-27",
+     "end": "2027-02-27",
+     "performances": [
+      "2027-02-27T18:00",
+      "2027-02-27T20:30"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "description": "A Seattle native now suffering in Southern California, Dustin Nickerson is an in demand comic on the rise. In 2020, he released his debut comedy special Overwhelmed which is currently one of the…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/09/Dustin-Nickerson-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/dustin-nickerson/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--updating",
+     "title": "Updating",
+     "start": "2027-03-04",
+     "end": "2027-03-04",
+     "performances": [
+      "2027-03-04T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "description": "UPDATING is the critically-acclaimed New York City-based live dating & comedy show bringing two singles on blindfolded first dates in front of live audiences. Dubbed “the most raw dating show in…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/12/Updating-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/updating/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--kidd-pivot-assembly-hall",
+     "title": "Kidd Pivot – “Assembly Hall”",
+     "start": "2027-03-05",
+     "end": "2027-03-05",
+     "performances": [
+      "2027-03-05T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Paramount Theatre",
+     "city": "Seattle",
+     "description": "A group of medieval re-enactors have come together for an Annual General Meeting in their local community hall. As the Board of Directors, they oversee an event called “Quest Fest” that has fallen on…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/06/KiddPivot-2627-showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/kidd-pivot/",
+     "sold_out": "unknown",
+     "types": [
+      "dance",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=3&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--michael-kosta",
+     "title": "Michael Kosta",
+     "start": "2027-03-05",
+     "end": "2027-03-05",
+     "performances": [
+      "2027-03-05T19:00",
+      "2027-03-05T21:30"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "description": "Michael Kosta is an Emmy winning Host on The Daily Show for Comedy Central. He can also currently be seen in Tracy Morgan’s new NBC series The Rise and Fall of Reggie Dinkins. He is well known for…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/07/michael-kosta-2027-showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/michael-kosta/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=3&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--bridget-everett",
+     "title": "Bridget Everett",
+     "start": "2027-03-06",
+     "end": "2027-03-06",
+     "performances": [
+      "2027-03-06T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "The 5th Avenue Theatre",
+     "city": "Seattle",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/11/Bridget-Everett-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/bridget-everett/",
+     "sold_out": "unknown",
+     "types": [
+      "cabaret",
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--peter-antoniou",
+     "title": "Peter Antoniou",
+     "start": "2027-03-12",
+     "end": "2027-03-12",
+     "performances": [
+      "2027-03-12T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "description": "From a childhood fascination with a simple tarot deck to the stages of the world, Peter Antoniou has built a career on turning the impossible into unforgettable theatre. At age 9, Peter Antoniou…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/09/Peter-Antoniou-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/peter-antoniou/",
+     "sold_out": "unknown",
+     "types": [
+      "variety",
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--david-nihill",
+     "title": "David Nihill",
+     "start": "2027-03-13",
+     "end": "2027-03-13",
+     "performances": [
+      "2027-03-13T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "description": "Leaving Dublin, Ireland where he was born and raised until the age of 22, David got drunk on travel and never quite hit sobriety of it. He has lived and worked in twelve countries and visited over…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/09/David-Nihill-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/david-nihill/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--foil-arms-and-hog",
+     "title": "Foil Arms and Hog",
+     "start": "2027-03-14",
+     "end": "2027-03-14",
+     "performances": [
+      "2027-03-14T19:30"
+     ],
+     "performances_complete": true,
+     "venue": "The Moore Theatre",
+     "city": "Seattle",
+     "description": "Foil Arms and Hog are Ireland’s top comedy trio. Having amassed over 1 Billion online views the Irish internet sensations are back on the road with their biggest ever world tour. They return to…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/09/Foil-Arms-and-Hog-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/foil-arms-and-hog/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--the-whos-tommy",
+     "title": "The Who’s Tommy",
+     "start": "2027-03-16",
+     "end": "2027-03-21",
+     "venue": "The Paramount Theatre",
+     "city": "Seattle",
+     "description": "In 1969, The Who created a rock opera that changed the course of music history. And now, it’s back in a dazzling all-new production that feels more relevant than ever.",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/02/Broadway2627-Tommy-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/the-whos-tommy/",
+     "sold_out": "unknown",
+     "types": [
+      "musical",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=3&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--rupauls-drag-race-werq-the-world",
+     "title": "RuPaul’s Drag Race – Werq The World",
+     "start": "2027-03-17",
+     "end": "2027-03-17",
+     "performances": [
+      "2027-03-17T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "The 5th Avenue Theatre",
+     "city": "Seattle",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/05/RuPauls-Drag-Race-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/rupauls-drag-race-werq-the-world/",
+     "sold_out": "unknown",
+     "types": [
+      "cabaret",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=3&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--brian-hensons-puppet-up",
+     "title": "Brian Henson’s Puppet Up",
+     "start": "2027-03-20",
+     "end": "2027-03-20",
+     "performances": [
+      "2027-03-20T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Moore Theatre",
+     "city": "Seattle",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/12/Brian-Hensons-Puppet-Up-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/brian-hensons-puppet-up/",
+     "sold_out": "unknown",
+     "types": [
+      "puppetry",
+      "improv",
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--michelle-wolf",
+     "title": "Michelle Wolf",
+     "start": "2027-03-20",
+     "end": "2027-03-20",
+     "performances": [
+      "2027-03-20T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The 5th Avenue Theatre",
+     "city": "Seattle",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/09/Michelle-Wolf-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/michelle-wolf/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--nish-kumar",
+     "title": "Nish Kumar",
+     "start": "2027-03-23",
+     "end": "2027-03-23",
+     "performances": [
+      "2027-03-23T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "description": "The UK’s leading political comic Nish Kumar – co-host of hugely popular podcast Pod Save the UK, former host of axed BBC show The Mash Report, and one of Taskmaster’s greatest losers – is back on…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/12/Nish-Kumar-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/nish-kumar/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--mst3k-live",
+     "title": "MST3K LIVE",
+     "start": "2027-03-25",
+     "end": "2027-03-25",
+     "performances": [
+      "2027-03-25T19:30"
+     ],
+     "performances_complete": true,
+     "venue": "The Moore Theatre",
+     "city": "Seattle",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/11/MST3K-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/mst3k-live/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--will-burkart",
+     "title": "Will Burkart",
+     "start": "2027-03-27",
+     "end": "2027-03-27",
+     "performances": [
+      "2027-03-27T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "description": "Will Burkart is a Los Angeles based stand up comedian and actor whose crowd work has made him one of the most recognizable comedians online. His stand up clips have amassed Will over 2 million…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/09/Will-Burkhart-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/will-burkart/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--ashley-gavin",
+     "title": "Ashley Gavin",
+     "start": "2027-04-02",
+     "end": "2027-04-02",
+     "performances": [
+      "2027-04-02T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/09/Ashley-Gavin-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/ashley-gavin/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--perfume-genius-kate-wallich-the-lesson",
+     "title": "Perfume Genius & Kate Wallich “The Lesson”",
+     "start": "2027-04-09",
+     "end": "2027-04-09",
+     "performances": [
+      "2027-04-09T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "The 5th Avenue Theatre",
+     "city": "Seattle",
+     "description": "Perfume Genius (Mike Hadreas) and choreographer Kate Wallich return to the stage with a new collaboration. Combining Perfume Genius’ experimental pop with Wallich’s choreographic lens, The Lesson is…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/06/PerfumeGeniusKateWallich-C-2627-showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/perfume-genius-kate-wallich/",
+     "sold_out": "unknown",
+     "types": [
+      "dance",
+      "experimental"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=3&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--alexander-babu",
+     "title": "Alexander Babu",
+     "start": "2027-04-10",
+     "end": "2027-04-10",
+     "performances": [
+      "2027-04-10T16:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Paramount Theatre",
+     "city": "Seattle",
+     "description": "After Alex in Wonderland and Alexperience, Alex returns to the global stages with ALLEXCITED, his third musical stand-up special. A three-hour experience that brings together comedy, music, personal…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/11/Alexander-Babu-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/alexander-babu/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--all-things-equal",
+     "title": "All Things Equal",
+     "start": "2027-04-10",
+     "end": "2027-04-10",
+     "performances": [
+      "2027-04-10T19:30"
+     ],
+     "performances_complete": true,
+     "venue": "The Moore Theatre",
+     "city": "Seattle",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/09/all-things-equal-b-2027-showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/all-things-equal/",
+     "sold_out": "unknown",
+     "types": [
+      "play",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--harsh-gujral",
+     "title": "Harsh Gujral",
+     "start": "2027-04-16",
+     "end": "2027-04-16",
+     "performances": [
+      "2027-04-16T19:30"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/09/Harsh-Gujral-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/harsh-gujral/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--manual-cinema",
+     "title": "Manual Cinema",
+     "start": "2027-04-17",
+     "end": "2027-04-17",
+     "performances": [
+      "2027-04-17T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Moore Theatre",
+     "city": "Seattle",
+     "description": "In a genre-bending new production, Manual Cinema presents a triptych of stories about technology. In a medieval monastery, a monk is tormented by a meme-like demon; in 1990’s Seattle, a woman…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/06/ManualCinema-2627-showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/manual-cinema/",
+     "sold_out": "unknown",
+     "types": [
+      "puppetry",
+      "experimental",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=3&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--ari-matti",
+     "title": "Ari Matti",
+     "start": "2027-04-23",
+     "end": "2027-04-23",
+     "performances": [
+      "2027-04-23T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "description": "Ari Matti is an Estonian-born stand-up comedian known for his bold, high-energy style, sharp observational humor, and effortless charm on stage. Blending his Eastern European roots with global…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/10/Ari-Matti-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/ari-matti/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--sindhu-vee",
+     "title": "Sindhu Vee",
+     "start": "2027-04-24",
+     "end": "2027-04-24",
+     "performances": [
+      "2027-04-24T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/11/Sindhu-Vee-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/sindhu-vee/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--dara-o-briain",
+     "title": "Dara Ó Briain",
+     "start": "2027-04-27",
+     "end": "2027-04-27",
+     "performances": [
+      "2027-04-27T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "description": "Ireland’s favorite comedian returns! After a massive, two-year tour across Britain, Ireland, Europe and Australia, the hugely popular Irish comedian, brings his hilarious blockbuster stand-up show to…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/12/Dara-O-Briain-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/dara-o-briain/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--dropout-improv",
+     "title": "Dropout Improv",
+     "start": "2027-04-28",
+     "end": "2027-04-28",
+     "performances": [
+      "2027-04-28T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The 5th Avenue Theatre",
+     "city": "Seattle",
+     "description": "Dropout Improv is a live improv show that features electric performances of short-form improv games, comedy, and a whole lot of shenanigans. This show will feature appearances by Dropout regulars…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/12/Dropout-Improv-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/dropout-improv/",
+     "sold_out": "unknown",
+     "types": [
+      "improv",
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--kelsey-cook",
+     "title": "Kelsey Cook",
+     "start": "2027-05-01",
+     "end": "2027-05-01",
+     "performances": [
+      "2027-05-01T18:00",
+      "2027-05-01T21:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "description": "Kelsey Cook is the daughter of an International Yo-Yo Champion and a Professional Foosball player, which gave her zero chance of having a normal career one day. Kelsey’s newest Netflix stand-up…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/12/Kelsey-Cook-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/kelsey-cook/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--the-thorn",
+     "title": "The Thorn",
+     "start": "2027-05-02",
+     "end": "2027-05-03",
+     "performances": [
+      "2027-05-02T19:00",
+      "2027-05-03T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Paramount Theatre",
+     "city": "Seattle",
+     "description": "The Thorn tells the epic story of God’s love for the world and the spiritual battle for all humanity. The story of Christ is presented in an immersive show with music, drama, aerial acts, movement…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/12/the-thorn-2027-showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/the-thorn/",
+     "sold_out": "unknown",
+     "types": [
+      "play",
+      "dance",
+      "circus",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--nataly-aukar",
+     "title": "Nataly Aukar",
+     "start": "2027-05-08",
+     "end": "2027-05-08",
+     "performances": [
+      "2027-05-08T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "description": "Nataly Aukar is a Lebanese born and raised writer and performer based in NYC. As a stand-up comic, Nataly has toured the world headlining sold out theaters across the US, Europe and the Middle East…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/12/Nataly-Aukar-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/nataly-aukar/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--jimmy-o-yang",
+     "title": "Jimmy O. Yang",
+     "start": "2027-05-08",
+     "end": "2027-05-08",
+     "performances": [
+      "2027-05-08T19:00",
+      "2027-05-08T21:30"
+     ],
+     "performances_complete": true,
+     "venue": "The Paramount Theatre",
+     "city": "Seattle",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/10/Jimmy-O-Yang-2027b-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/jimmy-o-yang/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--christina-p",
+     "title": "Christina P",
+     "start": "2027-05-16",
+     "end": "2027-05-16",
+     "performances": [
+      "2027-05-16T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "description": "Christina Pazsitzky is a stand-up comedian, podcaster, entrepreneur and mother of two, known for her sharp, no-nonsense take on motherhood, relationships, pop culture and the realities of everyday…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/12/Christina-P-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/christina-p/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--bored-teachers",
+     "title": "Bored Teachers",
+     "start": "2027-05-16",
+     "end": "2027-05-16",
+     "performances": [
+      "2027-05-16T15:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Moore Theatre",
+     "city": "Seattle",
+     "description": "They’ve graded the papers, survived the staff meetings, and lost their last ounce of patience… and now they’re taking it out on stage! Bored Teachers is BACK with brand-new jokes, bigger laughs, and…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/11/bored-teachers-2027-showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/bored-teachers/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--eric-andre",
+     "title": "Eric Andre",
+     "start": "2027-05-21",
+     "end": "2027-05-21",
+     "performances": [
+      "2027-05-21T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Moore Theatre",
+     "city": "Seattle",
+     "description": "ERIC ANDRE is a comedian, actor and creator and host of Adult Swim’s hit series “The Eric Andre Show,” for which he won an Emmy Award. He stars in the upcoming Netflix feature LITTLE BROTHER…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/10/Eric-Andre-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/eric-andre/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--ben-schwartz-friends",
+     "title": "Ben Schwartz & Friends",
+     "start": "2027-05-22",
+     "end": "2027-05-22",
+     "performances": [
+      "2027-05-22T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Paramount Theatre",
+     "city": "Seattle",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/11/Ben-Schwartz-and-Friends-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/ben-schwartz-friends/",
+     "sold_out": "unknown",
+     "types": [
+      "improv",
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--kunal-kamra",
+     "title": "Kunal Kamra",
+     "start": "2027-05-22",
+     "end": "2027-05-22",
+     "performances": [
+      "2027-05-22T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/10/Kunal-Kamra-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/kunal-kamra/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--the-sound-of-music",
+     "title": "The Sound of Music",
+     "start": "2027-06-01",
+     "end": "2027-06-06",
+     "venue": "The Paramount Theatre",
+     "city": "Seattle",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/02/Broadway2627-TheSoundOfMusic-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/the-sound-of-music/",
+     "sold_out": "unknown",
+     "types": [
+      "musical",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=3&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--old-gods-of-appalachia",
+     "title": "Old Gods of Appalachia",
+     "start": "2027-06-06",
+     "end": "2027-06-06",
+     "performances": [
+      "2027-06-06T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "description": "Old Gods of Appalachia is an eldritch horror fiction podcast set in an Alternate Appalachia, a world where these mountains were never meant to be inhabited. This world feels eerily similar to the…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/12/Old-Gods-of-Appalachia-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/old-gods-of-appalachia/",
+     "sold_out": "unknown",
+     "types": [
+      "play",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--sarah-silverman-live",
+     "title": "Sarah Silverman Live",
+     "start": "2027-06-18",
+     "end": "2027-06-18",
+     "performances": [
+      "2027-06-18T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Paramount Theatre",
+     "city": "Seattle",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/12/Sarah-Silverman-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/sarah-silverman-live/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--john-crist",
+     "title": "John Crist",
+     "start": "2027-06-18",
+     "end": "2027-06-18",
+     "performances": [
+      "2027-06-18T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Moore Theatre",
+     "city": "Seattle",
+     "description": "Combining sharp wit, tactfully unhinged stand-up and viral sketches, comedian John Crist has become one of comedy’s most distinctive voices, amassing more than 10 million followers and over 2 billion…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/11/John-Crist-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/john-crist/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--adam-ray-and-andrew-santino-stepdads",
+     "title": "Adam Ray and Andrew Santino: STEPDADS",
+     "start": "2027-06-19",
+     "end": "2027-06-19",
+     "performances": [
+      "2027-06-19T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Paramount Theatre",
+     "city": "Seattle",
+     "description": "Comedians Adam Ray & Andrew Santino transform into 60 year old Stepdads for a national comedy tour you haven’t seen before! In a wild 90 mins interactive show, newly widowed and divorced Bob Kawasaki…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/12/AndrewSantinoAdamRay-b-2027-showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/adam-ray-andrew-santino/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--bianca-del-rio",
+     "title": "Bianca Del Rio",
+     "start": "2027-06-22",
+     "end": "2027-06-22",
+     "performances": [
+      "2027-06-22T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Moore Theatre",
+     "city": "Seattle",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/10/Bianca-Del-Rio-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/bianca-del-rio/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--the-great-gatsby",
+     "title": "The Great Gatsby",
+     "start": "2027-07-06",
+     "end": "2027-07-11",
+     "venue": "The Paramount Theatre",
+     "city": "Seattle",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/02/Broadway2627-TheGreatGatsby-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/the-great-gatsby/",
+     "sold_out": "unknown",
+     "types": [
+      "musical",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=3&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--dance-this",
+     "title": "DANCE This",
+     "start": "2027-07-09",
+     "end": "2027-07-09",
+     "performances": [
+      "2027-07-09T13:00",
+      "2027-07-09T19:30"
+     ],
+     "performances_complete": true,
+     "venue": "The Moore Theatre",
+     "city": "Seattle",
+     "description": "STG’s signature dance program, now in its 29th year, brings together youth & adult performers from diverse communities for collaboration & to share their culture through the art of dance.",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2025/08/dance-this-2026-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/dance-this-2027/",
+     "sold_out": "unknown",
+     "types": [
+      "dance"
+     ],
+     "performed_by": "community",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--steve-hofstetter",
+     "title": "Steve Hofstetter",
+     "start": "2027-08-06",
+     "end": "2027-08-06",
+     "performances": [
+      "2027-08-06T19:30"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "description": "One of the world’s most popular comedians with billions of views on his videos, Steve Hofstetter returns to Seattle with an all new set. He’s sold out shows in hundreds of cities and dozens of…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/10/Steve-Hofstetter-2027-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/steve-hofstetter-2027/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=2&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--welcome-to-night-vale",
+     "title": "Welcome to Night Vale",
+     "start": "2027-09-23",
+     "end": "2027-09-23",
+     "performances": [
+      "2027-09-23T20:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Neptune Theatre",
+     "city": "Seattle",
+     "description": "Welcome to Night Vale Live: Attack of the Space People Cecil Palmer, host of Night Vale Community Radio, is excited to invite you all to the Night Vale Rec Center for a performance of the classic…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2025/04/Welcome-to-Night-Vale-2025-Showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/welcome-to-night-vale/",
+     "sold_out": "unknown",
+     "types": [
+      "play",
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
+     ]
+    },
+    {
+     "id": "seattle-theatre-group--jimmy-carr",
+     "title": "Jimmy Carr",
+     "start": "2027-11-08",
+     "end": "2027-11-08",
+     "performances": [
+      "2027-11-08T19:00"
+     ],
+     "performances_complete": true,
+     "venue": "The Paramount Theatre",
+     "city": "Seattle",
+     "description": "In comedy, ‘killing’ is a good thing. Everywhere else, it’s frowned upon. Jimmy has confirmed kills in over 50 countries and on 13 specials. Eyewitnesses describe it as ‘a brutal, hilarious, life…",
+     "image": "https://www.stgpresents.org/wp-content/uploads/2026/11/jimmy-carr-b-2027-showpage.jpg",
+     "show_url": "https://www.stgpresents.org/events/jimmy-carr/",
+     "sold_out": "unknown",
+     "types": [
+      "comedy",
+      "touring"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://www.stgpresents.org/wp-json/wp/v2/mec-events?per_page=100&page=1&mec_category_exclude=234,173&_fields=title,link,excerpt"
      ]
     }
    ]
@@ -12729,6 +14276,80 @@
     "https://www.notmanapart.com/shows"
    ],
    "shows": []
+  },
+  {
+   "id": "emerald-city-comedy-club",
+   "name": "Emerald City Comedy Club",
+   "city": "Seattle",
+   "url": "https://www.emeraldcitycomedy.com/",
+   "kind": "venue",
+   "tags": [
+    "comedy"
+   ],
+   "pages": [
+    "https://www.emeraldcitycomedy.com/events"
+   ],
+   "events": "comedy"
+  },
+  {
+   "id": "tacoma-comedy-club",
+   "name": "Tacoma Comedy Club",
+   "city": "Tacoma",
+   "url": "https://www.tacomacomedyclub.com/",
+   "kind": "venue",
+   "tags": [
+    "comedy"
+   ],
+   "pages": [
+    "https://www.tacomacomedyclub.com/events"
+   ],
+   "events": "comedy"
+  },
+  {
+   "id": "super-funny-comedy-club",
+   "name": "Super Funny Comedy Club",
+   "city": "Tacoma",
+   "url": "https://superfunnycomedyclub.com/",
+   "kind": "venue",
+   "tags": [
+    "comedy"
+   ],
+   "hints": "Skip Tight Five Tuesdays, which is an open mic, and parties.",
+   "pages": [
+    "https://superfunnycomedyclub.com/events/"
+   ],
+   "unread": true
+  },
+  {
+   "id": "laughs-comedy-club",
+   "name": "Laughs Comedy Club",
+   "city": "Seattle",
+   "url": "https://laughscomedyclub.com/",
+   "kind": "venue",
+   "tags": [
+    "comedy"
+   ],
+   "hints": "Skip classes and movies.",
+   "pages": [
+    "https://laughscomedyclub.com/tickets/",
+    "https://laughscomedyclub.com/wp-json/wp/v2/eventbrite_event?per_page=50&_fields=title,link,excerpt"
+   ],
+   "unread": true
+  },
+  {
+   "id": "here-after",
+   "name": "Here-After",
+   "city": "Seattle",
+   "url": "https://www.thecrocodile.com/here-after",
+   "kind": "venue",
+   "tags": [
+    "comedy"
+   ],
+   "hints": "The Crocodile's calendar covers several rooms. Only the comedy, drag and theatre belong, and most events are concerts or DJ nights.",
+   "pages": [
+    "https://calendar.thecrocodile.com/"
+   ],
+   "unread": true
   }
  ],
  "same": [
@@ -12838,5 +14459,58 @@
     "emerald-city-trapeze-arts--yass-youth-annual-showcase-spectacular"
    ]
   }
- ]
+ ],
+ "types": {
+  "seattle-theatre-group--lucy-darling-of-the-holidays": [
+   "variety",
+   "comedy"
+  ],
+  "seattle-theatre-group--lucy-darlings-new-years-extravaganza": [
+   "variety",
+   "comedy"
+  ],
+  "seattle-theatre-group--the-jinkx-dela-holiday-show": [
+   "cabaret",
+   "comedy"
+  ],
+  "kirkland-performance-center--amazing-bubble-man": [
+   "variety",
+   "family"
+  ],
+  "on-the-boards--ilvs-strauss-n-enye": [
+   "experimental"
+  ],
+  "theatre-off-jackson--the-unicorn-crosses-the-stream": [
+   "experimental"
+  ],
+  "vashon-center-for-the-arts--con-man-a-true-crime-magic-show": [
+   "variety",
+   "touring"
+  ],
+  "federal-way-performing-arts-event-center--stomp": [
+   "dance",
+   "touring"
+  ],
+  "vashon-center-for-the-arts--canine-stars-stunt-dogs": [
+   "variety",
+   "family",
+   "touring"
+  ],
+  "seattle-open-arts-place--springshot-27": [
+   "variety"
+  ],
+  "moisture-festival--moisture-festival-2027": [
+   "variety",
+   "circus",
+   "comedy"
+  ],
+  "intiman-theatre--scott-shoemakers-probed": [
+   "comedy",
+   "cabaret"
+  ],
+  "triple-door--dina-martina": [
+   "cabaret",
+   "comedy"
+  ]
+ }
 }

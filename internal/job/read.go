@@ -10,11 +10,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/andrewmacheret/seattle-shows/internal/dates"
-	"github.com/andrewmacheret/seattle-shows/internal/fetch"
-	"github.com/andrewmacheret/seattle-shows/internal/page"
-	"github.com/andrewmacheret/seattle-shows/internal/reader"
-	"github.com/andrewmacheret/seattle-shows/internal/shows"
+	"github.com/andrewmacheret/theatregator/internal/dates"
+	"github.com/andrewmacheret/theatregator/internal/fetch"
+	"github.com/andrewmacheret/theatregator/internal/page"
+	"github.com/andrewmacheret/theatregator/internal/reader"
+	"github.com/andrewmacheret/theatregator/internal/shows"
 )
 
 // How much of each page the AI sees
@@ -27,12 +27,24 @@ const (
 	askImages = 40
 )
 
-const system = `You keep a list of upcoming theatre in the Seattle area. You get a theatre group's web pages that changed, and the shows we already have for it. Report only the shows that are new or whose details changed.
+var (
+	kinds   = shows.AboutTypes(shows.Kinds)
+	who, by = func() (who, by []shows.Type) {
+		for _, t := range shows.Who {
+			if slices.Contains(shows.PerformedBy, t.ID) {
+				by = append(by, t)
+			} else {
+				who = append(who, t)
+			}
+		}
+		return who, by
+	}()
+	system = `You keep a list of upcoming theatre in the Seattle area. You get a theatre group's web pages that changed, and the shows we already have for it. Report only the shows that are new or whose details changed.
 
 Lines starting with + are new on the page. The rest is there for context.
 
-Include: plays, musicals, opera, dance, improv, sketch, cabaret, burlesque, drag, circus, puppetry, magic, staged readings and variety shows, performed for an audience in person, that have not ended.
-Leave out: concerts, albums and DJ nights; films; stand-up; lectures; classes, camps, auditions and workshops; parties, fundraisers and galas; tours of the building; rentals that aren't performances; anything outside the area from Tacoma to Everett, Vashon and Bainbridge.
+Include: plays, musicals, opera, dance, stand-up, sketch, improv, cabaret, burlesque, drag, circus, puppetry, magic, staged readings and variety shows, performed for an audience in person, that have not ended.
+Leave out: concerts, albums and DJ nights; films; lectures, podcasts and author talks; open mics; classes, camps, auditions and workshops; parties, fundraisers and galas; tours of the building; rentals that aren't performances; anything outside the area from Tacoma to Everett, Vashon and Bainbridge.
 
 Rules:
 - Copy facts from the pages. Never guess. Leave a field null when the pages don't say.
@@ -47,7 +59,14 @@ Rules:
 - sold_out: "yes" if every remaining performance is sold out, "some" if only some are, otherwise null. sold_out_quote: the exact words on the page that say so.
 - cancelled: true only if the page says a known show is cancelled.
 - page, show_page, ticket_page and picture are numbers from the lists you're given. page is the page the facts came from. show_page is the show's own page. ticket_page is where to buy tickets. picture is the show's poster or photo, never a logo.
+- types: what kind of show it is, from this list. Pick every one that fits, usually one or two, and always at least one:
+` + kinds + `
+- types can also have, when the pages say so:
+` + shows.AboutTypes(who) + `
+- performed_by: "professional", or one of these:
+` + shows.AboutTypes(by) + `
 - An empty list is the right answer when nothing about a show changed.`
+)
 
 func strOrNull(desc ...string) map[string]any {
 	m := map[string]any{"type": []string{"string", "null"}}
@@ -71,7 +90,7 @@ var (
 				"recurring":             strOrNull(), "venue": strOrNull(), "city": strOrNull(), "price": strOrNull(), "description": strOrNull(),
 				"producer":     strOrNull("the company putting it on, if it isn't this group"),
 				"types":        map[string]any{"type": "array", "items": map[string]any{"type": "string", "enum": shows.Types}},
-				"performed_by": map[string]any{"type": []string{"string", "null"}, "description": "professional, community, college or youth"},
+				"performed_by": strOrNull("professional, community, college or youth"),
 				"sold_out":     strOrNull(), "sold_out_quote": strOrNull(),
 				"page": map[string]any{"type": "integer"}, "show_page": intOrNull, "ticket_page": intOrNull, "picture": intOrNull,
 			},
@@ -403,10 +422,8 @@ func (q *question) apply(raw, model string, gs *GroupState, c clock) (did, rejec
 			did = append(did, "updated "+s.ID+note)
 			continue
 		}
-		s = &shows.Show{Title: a.Title, SoldOut: shows.Unknown, Types: a.Types}
-		if len(s.Types) == 0 {
-			s.Types = []string{"other"}
-		}
+		s = &shows.Show{Title: a.Title, SoldOut: shows.Unknown}
+		s.SetTypes(a.Types)
 		q.update(s, &a, model)
 		if s.Over(c.Today) {
 			continue
@@ -440,6 +457,9 @@ func (q *question) update(s *shows.Show, a *answer, model string) {
 		if v != "" {
 			*to = v
 		}
+	}
+	if slices.Contains(s.Types, shows.Other) && len(a.Types) > 0 {
+		s.SetTypes(a.Types) // the pages say now
 	}
 	set(&s.Start, a.Start)
 	set(&s.End, a.End)

@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addDays, dateRange, formatFilters, isOver, matches, occursOn, parseFilters, playsIn, price, searchText, seattleNow, soldOut, when } from '../www/shows.js';
+import { addDays, check, dateRange, formatFilters, isChecked, isOver, matches, milesBetween, nearest, occursOn, parseFilters, playsIn, price, searchText, seattleNow, soldOut, when } from '../www/shows.js';
 
 const now = '2026-12-24T15:00'; // a Thursday
 const show = (more) => ({ id: 'a', title: 'Hamlet', types: ['play'], groups: ['g'], sold_out: 'unknown', ...more });
-const pass = (s, query, more = {}) => matches(s, { ...parseFilters(query), ...more }, { now, text: searchText(s, { g: 'Café Théâtre' }), favorites: new Set(['b']) });
+const names = { group: { g: 'Café Théâtre' }, venue: { v: 'Paramount' } };
+const pass = (s, query, more = {}) => matches(s, { ...parseFilters(query), ...more }, { now, text: searchText(s, names), interested: new Set(['b']), miles: more.away });
 
 test('uses Seattle time wherever the visitor is', () => {
   assert.equal(seattleNow(new Date('2026-12-25T07:30:00Z')), '2026-12-24T23:30');
@@ -57,12 +58,32 @@ test('sold out follows the chosen dates', () => {
 });
 
 test('filters combine', () => {
-  const s = show({ performed_by: 'youth', city: 'Issaquah; Everett', start: '2026-12-20', end: '2027-01-07' });
-  for (const query of ['', 'q=cafe+HAMLET', 'type=play,opera', 'city=Everett', 'group=g', 'closing=1', 'tickets=left']) assert.ok(pass(s, query), query);
-  for (const query of ['q=hamlet+opera', 'type=opera', 'hide=youth', 'type=play&hide=youth', 'city=Seattle', 'group=x', 'tickets=sure', 'from=2027-02-01']) assert.ok(!pass(s, query), query);
+  const s = show({ performed_by: 'youth', venues: ['v', 'w'], start: '2026-12-20', end: '2027-01-07' });
+  for (const query of ['', 'q=cafe+HAMLET', 'q=paramount', 'type=play,opera', 'venue=w', 'group=g', 'group=g&venue=v', 'closing=1', 'tickets=unknown', 'type=*', 'type=*,-youth', 'hide=type.opera,group.v']) assert.ok(pass(s, query), query);
+  for (const query of ['q=hamlet+opera', 'type=opera', 'hide=type.youth', 'type=play&hide=type.youth', 'type=*,-youth,-play', 'venue=x', 'hide=venue.w', 'group=g&venue=x', 'hide=tickets.unknown', 'group=x', 'tickets=on-sale', 'from=2027-02-01']) assert.ok(!pass(s, query), query);
   assert.ok(!pass(show({ end: '2027-01-08' }), 'closing=1'));
   assert.ok(!pass(show({ recurring: 'Fridays' }), 'closing=1'));
-  assert.ok(!pass(s, '', { favorites: true }));
+  assert.ok(!pass(s, '', { interested: true }));
+  assert.ok(pass(show({}), 'venue=*,-v'), 'unchecking a venue keeps shows with no venue');
+});
+
+test('checking options, from none or from all', () => {
+  assert.deepEqual(check([], 'play', true), ['play']);
+  assert.deepEqual(check(['play', 'opera'], 'play', false), ['opera']);
+  assert.deepEqual(check(['*'], 'play', false), ['*', '-play']);
+  assert.deepEqual(check(['*', '-play'], 'play', true), ['*']);
+  assert.ok(isChecked(['*', '-play'], 'opera') && !isChecked(['*', '-play'], 'play') && !isChecked([], 'play'));
+});
+
+test('distance is to the nearest place, and unknown places always pass', () => {
+  const spots = { paramount: { lat: 47.6131, lon: -122.3315 }, Tacoma: { lat: 47.2529, lon: -122.4443 } };
+  const home = { lat: 47.6205, lon: -122.3493 };
+  assert.ok(Math.abs(milesBetween(spots.paramount, spots.Tacoma) - 25.4) < 0.3);
+  assert.ok(nearest({ venues: ['paramount'], towns: ['Tacoma'] }, spots, home) < 1.1);
+  assert.equal(nearest({ venues: ['gone'] }, spots, home), null);
+  assert.equal(nearest({ venues: ['paramount'] }, spots, null), null);
+  assert.ok(pass(show({}), '', { miles: 15, away: 14.9 }) && pass(show({}), '', { miles: 15, away: null }) && pass(show({}), '', { miles: 0, away: 99 }));
+  assert.ok(!pass(show({}), '', { miles: 15, away: 15.1 }));
 });
 
 test('the date column and section', () => {
@@ -77,17 +98,17 @@ test('the date column and section', () => {
 });
 
 test('search ignores spelling differences in names', () => {
-  const found = (title, q) => matches({ title, types: [], groups: [], sold_out: 'unknown' }, parseFilters(`?q=${q}`), { now, text: searchText({ title, types: [], groups: [] }, {}), favorites: new Set() });
+  const found = (title, q) => matches({ title, types: [], groups: [], sold_out: 'unknown' }, parseFilters(`?q=${q}`), { now, text: searchText({ title, types: [], groups: [] }, names), interested: new Set() });
   for (const q of ['public theatre', 'public theater', 'public theate', 'public theatr', 'public thea']) assert.ok(found('Seattle Public Theater', q), q);
   for (const q of ['taproot theater', 'taproot theatre']) assert.ok(found('Taproot Theatre', q), q);
   for (const q of ['childrens', "children's", 'children’s']) assert.ok(found('Seattle Children’s Theatre', q), q);
   assert.ok(!found('Taproot Theatre', 'public theater'));
 });
 
-test('filters survive a trip through the URL, without favorites', () => {
-  const query = 'q=a+%26+b&when=weekend&type=play,opera&hide=youth&city=Federal+Way&group=g,h&tickets=left&closing=1';
-  assert.equal(formatFilters({ ...parseFilters(query), favorites: true }), query);
-  assert.equal(formatFilters(parseFilters('from=2027-01-05&to=nonsense&when=constructor&tickets=x&utm_source=y')), 'from=2027-01-05');
+test('filters survive a trip through the URL, without what only this browser knows', () => {
+  const query = 'q=a+%26+b&when=weekend&type=play,opera&group=*,-g&venue=v,w&tickets=on-sale&hide=type.youth,venue.x&closing=1';
+  assert.equal(formatFilters({ ...parseFilters(query), interested: true, miles: 15 }), query);
+  assert.equal(formatFilters(parseFilters('from=2027-01-05&to=nonsense&when=constructor&city=x&utm_source=y')), 'from=2027-01-05');
 });
 
 test('short prices', () => {

@@ -1,8 +1,10 @@
 // Date, filter and URL logic, with no DOM, so it can be tested in Node.
 // Days are 'YYYY-MM-DD' and times are 'YYYY-MM-DDTHH:MM', both in Seattle time, so they compare as text.
 
-export const LOZENGES = ['play', 'musical', 'opera', 'dance', 'improv', 'sketch', 'cabaret', 'burlesque', 'circus', 'puppetry', 'reading', 'touring', 'family', 'youth', 'college', 'community', 'other'];
 export const PRESETS = { today: 'Today', weekend: 'This weekend', week: '7 days', month: '30 days' };
+export const TICKETS = { 'on-sale': 'On sale', 'some-left': 'Some sold out', 'sold-out': 'Sold out', unknown: "We don't know" };
+export const MILES = [2, 5, 10, 15, 25, 50];
+export const USUAL_MILES = 15;
 export const NO_TIMES = 'Times on their site';
 const REGULAR = 'Weekly and monthly';
 const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -29,11 +31,8 @@ export function clock(time) {
   return `${h % 12 || 12}${m === '00' ? '' : `:${m}`}${h < 12 ? 'am' : 'pm'}`;
 }
 
-export const tagsOf = (show) => {
-  const tags = LOZENGES.filter((t) => show.types.includes(t) || t === show.performed_by);
-  return tags.length > 1 ? tags.filter((t) => t !== 'other') : tags;
-};
-export const citiesOf = (show) => [...new Set((show.city || '').split(';').map((c) => c.trim()).filter(Boolean))];
+/** What kind of show it is, and who it's for and by. The page doesn't mention professionals, since that's the usual case. */
+export const tagsOf = (show) => [...show.types, ...(show.performed_by && show.performed_by !== 'professional' ? [show.performed_by] : [])];
 
 export const upcoming = (show, now) => (show.performances || []).filter((p) => p >= now).sort();
 
@@ -114,22 +113,43 @@ export function soldOut(show, from, to, now) {
 // Ignores accents, capitals and apostrophes. "Theater" and "theatre" both become "theat", so half-typed ones match too.
 const plain = (text) => text.normalize('NFD').replace(/[\u0300-\u036f‘’']/g, '').toLowerCase().replace(/theat(er|re|e|r)/g, 'theat');
 
-export function searchText(show, groupNames) {
-  return plain([show.title, show.description, show.producer, show.venue, show.city, ...tagsOf(show), ...show.groups.map((g) => groupNames[g])].filter(Boolean).join(' '));
+/** `names` has the group and venue names by id. */
+export function searchText(show, names) {
+  return plain([show.title, show.description, show.producer, show.venue, show.city, ...tagsOf(show), ...show.groups.map((g) => names.group[g]), ...(show.venues || []).map((v) => names.venue[v])].filter(Boolean).join(' '));
+}
+
+/** The filters that are lists of values to check, with a show's own values. */
+export const CHOICES = {
+  type: tagsOf,
+  group: (show) => show.groups,
+  venue: (show) => show.venues || [],
+  tickets: (show, from, to, now) => [{ no: 'on-sale', some: 'some-left', yes: 'sold-out' }[soldOut(show, from, to, now)] || 'unknown'],
+};
+
+// A list is empty for no filter, or the checked values, or '*' and the unchecked ones, like ['*', '-play'].
+export const isChecked = (list, value) => (list[0] === '*' ? !list.includes(`-${value}`) : list.includes(value));
+export function check(list, value, on) {
+  const all = list[0] === '*';
+  const entry = all ? `-${value}` : value;
+  const rest = list.filter((v) => v !== entry);
+  return on === all ? rest : [...rest, entry];
 }
 
 /** Whether a show passes the filters. `skip` leaves one filter out, to count what its options would give. */
-export function matches(show, filters, { now, text, favorites }, skip) {
+export function matches(show, filters, { now, text, interested, miles }, skip) {
   const today = dayOf(now);
   const [from, to] = dateRange(filters, today);
-  const tags = tagsOf(show);
-  const any = (key, values) => skip === key || !filters[key].length || values.some((v) => filters[key].includes(v));
-  return any('type', tags) && any('city', citiesOf(show)) && any('group', show.groups)
-    && !tags.some((t) => filters.hide.includes(t) && skip !== 'type')
+  for (const [key, valuesOf] of Object.entries(CHOICES)) {
+    if (key === skip) continue;
+    const values = valuesOf(show, from, to, now);
+    if (values.some((v) => filters.hide.includes(`${key}.${v}`))) return false;
+    if (filters[key].length && !values.some((v) => isChecked(filters[key], v)) && !(filters[key][0] === '*' && !values.length)) return false;
+  }
+  // A show stays in the list if we don't know where it is
+  return (skip === 'miles' || !filters.miles || miles === null || miles === undefined || miles <= filters.miles)
     && plain(filters.q).split(/\s+/).every((word) => text.includes(word))
     && (!filters.closing || (lastDay(show) || FOREVER) <= addDays(today, 14))
-    && (!filters.favorites || favorites.has(show.id))
-    && (!filters.tickets || !['yes', ...(filters.tickets === 'sure' ? ['unknown'] : [])].includes(soldOut(show, from, to, now)))
+    && (!filters.interested || interested.has(show.id))
     && playsIn(show, from, to, now);
 }
 
@@ -192,7 +212,21 @@ export function mapUrl(venue, city) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([where, city, 'WA'].filter(Boolean).join(', '))}`;
 }
 
-const LISTS = ['type', 'hide', 'city', 'group'];
+/** Miles between two { lat, lon } places, in a straight line. */
+export function milesBetween(a, b) {
+  const rad = Math.PI / 180;
+  const h = Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lon - a.lon) * rad / 2) ** 2;
+  return 7918 * Math.asin(Math.sqrt(h));
+}
+/** How far the nearest of a show's places is, or null if we don't know where it is. */
+export function nearest(show, spots, from) {
+  const all = [...(show.venues || []), ...(show.towns || [])].map((id) => spots[id]).filter(Boolean);
+  return from && all.length ? Math.min(...all.map((s) => milesBetween(from, s))) : null;
+}
+export const milesText = (miles) => `${miles < 10 ? miles.toFixed(1) : Math.round(miles)} mi`;
+
+const LISTS = [...Object.keys(CHOICES), 'hide'];
+export const FILTER_KEYS = ['q', 'when', 'from', 'to', ...LISTS, 'closing'];
 const isDay = (text) => /^\d{4}-\d\d-\d\d$/.test(text || '') && !Number.isNaN(utc(text).getTime());
 
 export function parseFilters(query) {
@@ -201,16 +235,15 @@ export function parseFilters(query) {
   for (const key of LISTS) filters[key] = (params.get(key) || '').split(',').filter(Boolean);
   filters.when = Object.hasOwn(PRESETS, params.get('when') || '') ? params.get('when') : '';
   for (const key of ['from', 'to']) filters[key] = !filters.when && isDay(params.get(key)) ? params.get(key) : '';
-  filters.tickets = ['left', 'sure'].includes(params.get('tickets')) ? params.get('tickets') : '';
   filters.closing = params.get('closing') === '1';
   return filters;
 }
 
-/** The query string for the filters. Favorites belong to one browser, so they're never in it. */
+/** The query string for the filters. Interested shows and your address belong to one browser, so they're never in it. */
 export function formatFilters(filters) {
   const params = new URLSearchParams();
   const values = { ...filters, closing: filters.closing ? '1' : '' };
-  for (const key of ['q', 'when', 'from', 'to', ...LISTS, 'tickets', 'closing']) {
+  for (const key of FILTER_KEYS) {
     const value = String(values[key]).trim();
     if (value) params.set(key, value);
   }

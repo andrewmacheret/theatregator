@@ -38,6 +38,7 @@ type Event struct {
 	Image        string   `json:"image,omitempty"`
 	Prices       []string `json:"prices,omitempty"`
 	Availability []string `json:"availability,omitempty"`
+	About        string   `json:"about,omitempty"`
 }
 
 var (
@@ -67,12 +68,12 @@ func squash(s string) string {
 func Parse(final, contentType string, body []byte) (*Doc, error) {
 	d := &Doc{URL: final}
 	trimmed := bytes.TrimSpace(body)
-	if strings.Contains(contentType, "json") || bytes.HasPrefix(trimmed, []byte("{")) {
+	if strings.Contains(contentType, "json") || bytes.HasPrefix(trimmed, []byte("{")) || bytes.HasPrefix(trimmed, []byte("[{")) {
 		var v any
 		if err := json.Unmarshal(trimmed, &v); err != nil {
 			return nil, err
 		}
-		if !d.readFeed(v) {
+		if !d.readFeed(v) && !d.readPosts(v) {
 			d.flatten("", v)
 		}
 		return d, nil
@@ -122,6 +123,37 @@ func (d *Doc) readFeed(v any) bool {
 		}
 	}
 	return len(list) > 0
+}
+
+// readPosts reads a list of posts from WordPress's own API, one line for each.
+func (d *Doc) readPosts(v any) bool {
+	list, _ := v.([]any)
+	for _, x := range list {
+		p, _ := x.(map[string]any)
+		text := func(k string) string {
+			m, _ := p[k].(map[string]any)
+			return plainText(str(m["rendered"]))
+		}
+		title, link := text("title"), str(p["link"])
+		if title == "" || link == "" {
+			return false
+		}
+		d.add(title + " | " + text("excerpt"))
+		d.Links = append(d.Links, Link{title, link})
+	}
+	return len(list) > 0
+}
+
+// plainText drops the tags from a bit of HTML.
+func plainText(s string) string {
+	if !strings.ContainsAny(s, "<&") {
+		return s
+	}
+	h, err := goquery.NewDocumentFromReader(strings.NewReader(s))
+	if err != nil {
+		return s
+	}
+	return Visible(h)
 }
 
 func (d *Doc) add(s string) {
@@ -325,6 +357,7 @@ func readEvent(x map[string]any) Event {
 	if l, ok := x["location"].(map[string]any); ok {
 		e.Venue = str(l["name"])
 	}
+	e.About = plainText(str(x["description"]))
 	offers, ok := x["offers"].([]any)
 	if !ok && x["offers"] != nil {
 		offers = []any{x["offers"]}

@@ -10,11 +10,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/andrewmacheret/seattle-shows/internal/fetch"
-	"github.com/andrewmacheret/seattle-shows/internal/gemini"
-	"github.com/andrewmacheret/seattle-shows/internal/page"
-	"github.com/andrewmacheret/seattle-shows/internal/shows"
-	"github.com/andrewmacheret/seattle-shows/internal/store"
+	"github.com/andrewmacheret/theatregator/internal/fetch"
+	"github.com/andrewmacheret/theatregator/internal/gemini"
+	"github.com/andrewmacheret/theatregator/internal/page"
+	"github.com/andrewmacheret/theatregator/internal/shows"
+	"github.com/andrewmacheret/theatregator/internal/store"
 )
 
 func TestListsSeason(t *testing.T) {
@@ -129,7 +129,7 @@ func TestUpkeep(t *testing.T) {
 
 	titles, mail := run("2026-12-24")
 	expect("a new group's shows", titles, "Hamlet", "Whose Line")
-	expect("the first summary", mail, "Seattle Shows: December 2026 summary")
+	expect("the first summary", mail, "Theatregator: December 2026 summary")
 	expect("no second summary", second(run("2026-12-25")))
 
 	site[home] += `<a href="/2027-28-season">Next season</a>`
