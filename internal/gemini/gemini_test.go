@@ -111,3 +111,51 @@ func TestLimits(t *testing.T) {
 		t.Errorf("no models left: %v", err)
 	}
 }
+
+// TestOverloaded checks that a model that's overloaded is left alone for the rest of the run.
+func TestOverloaded(t *testing.T) {
+	var asked []string
+	down := map[string]bool{Models[0]: true}
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == "GET" {
+			w.WriteHeader(500) // so it only knows our models
+			return
+		}
+		model := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/"), ":generateContent")
+		asked = append(asked, model)
+		if down[model] {
+			w.WriteHeader(503)
+			return
+		}
+		io.WriteString(w, `{"candidates":[{"content":{"parts":[{"text":"{}"}]}}]}`)
+	}))
+	defer api.Close()
+	dir := t.TempDir()
+	client := func() *Client {
+		return &Client{Limit: 20, Store: store.Folder(dir), Now: func() time.Time { return time.Date(2026, 12, 24, 12, 0, 0, 0, time.UTC) }, Log: t.Logf, URL: api.URL}
+	}
+	c := client()
+	ask := func(works bool, want ...string) {
+		t.Helper()
+		asked = nil
+		if _, err := c.Ask("", "", nil); (err == nil) != works {
+			t.Error(err)
+		}
+		if !slices.Equal(asked, want) {
+			t.Errorf("asked %q, want %q", asked, want)
+		}
+	}
+	ask(true, Models...)
+	ask(true, Models[1])
+	down[Models[1]] = true
+	ask(false, Models[1])
+	if left, _ := c.Left(); left == 0 {
+		t.Error("gave up for the day")
+	}
+	down = nil
+	ask(true, Models[0]) // both had failed, so they get another chance
+	down = map[string]bool{Models[0]: true}
+	ask(true, Models...)
+	c = client()
+	ask(true, Models...) // a new run starts over
+}

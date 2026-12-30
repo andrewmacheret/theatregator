@@ -3,6 +3,7 @@
 package fetch
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -39,6 +40,7 @@ var (
 	ErrRobots    = errors.New("disallowed by robots.txt")
 	ErrRefused   = errors.New("host refused an earlier request")
 	ErrNotSaved  = errors.New("no saved copy")
+	userAgent    = regexp.MustCompile(`(?im)^(\x{FEFF}?[ \t]*user-agent[ \t]*:[ \t]*)([a-z_-]*)[^\r\n]*`)
 	challenge    = regexp.MustCompile(`(?i)cf_chl_opt|<title>\s*(just a moment|attention required)|px-captcha|<title>\s*bot verification`)
 )
 
@@ -167,9 +169,24 @@ func (c *Client) loadRobots(h *host, origin string) {
 	if res.StatusCode != 200 || strings.HasPrefix(strings.TrimSpace(string(b)), "<") {
 		return
 	}
-	if r, err := robotstxt.FromBytes(b); err == nil {
+	if r, err := robotstxt.FromBytes(onlyOurs(b)); err == nil {
 		h.robots = r.FindGroup(agentName)
 	}
+}
+
+// onlyOurs renames the other bots in a robots.txt. The parser matches the start of our name, so without
+// this it takes rules for "The Intraformant" as ours.
+func onlyOurs(robots []byte) []byte {
+	return userAgent.ReplaceAllFunc(robots, func(line []byte) []byte {
+		m := userAgent.FindSubmatch(line)
+		switch name := string(m[2]); {
+		case name == "": // like *
+			return line
+		case strings.EqualFold(name, agentName):
+			return append(bytes.Clone(m[1]), agentName...)
+		}
+		return append(bytes.Clone(m[1]), "another-bot"...)
+	})
 }
 
 // Get returns a saved page if there is one, otherwise fetches it.

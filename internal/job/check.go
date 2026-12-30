@@ -170,8 +170,13 @@ func (c *checker) countRows(g *shows.Group, u string, p *PageState, slots []read
 	}
 	slices.Sort(now)
 	now = slices.Compact(now)
+	feed := c.feedTimes(g)
 	expected, found := 0, 0
 	for _, w := range p.Rows {
+		// The reader can put a date on a time that has none, so believe the group's feed over an old row.
+		if len(feed) > 0 && w <= feed[len(feed)-1] && !slices.Contains(feed, w) {
+			continue
+		}
 		if w > c.Now {
 			expected++
 			if slices.Contains(now, w) {
@@ -186,6 +191,22 @@ func (c *checker) countRows(g *shows.Group, u string, p *PageState, slots []read
 	if p.RowsLost++; p.RowsLost >= 2 {
 		c.problems["rows "+u] = fmt.Sprintf("%s: the ticket reader finds %d of the %d performances it used to on %s", g.Name, found, expected, u)
 	}
+}
+
+// feedTimes lists the performances in a group's event feed, or nothing if it has none.
+func (c *checker) feedTimes(g *shows.Group) []string {
+	var out []string
+	for _, u := range g.Pages {
+		if d := c.pages[u].Doc; d != nil && d.Feed {
+			for _, e := range d.Events {
+				if when, ok := reader.EventTime(e.Start); ok {
+					out = append(out, when)
+				}
+			}
+		}
+	}
+	slices.Sort(out)
+	return out
 }
 
 func (c *checker) updateSoldOut(g *shows.Group, gs *GroupState, slots map[string][]reader.Slot) {
@@ -233,6 +254,9 @@ func (c *checker) updateSoldOut(g *shows.Group, gs *GroupState, slots map[string
 
 // findGone hides shows whose titles have left the group's pages.
 func (c *checker) findGone(g *shows.Group, gs *GroupState) {
+	if c.siteDown(g, gs) {
+		return
+	}
 	text := map[string]string{}
 	for u := range gs.Pages {
 		if d := c.pages[u].Doc; d != nil && gs.Pages[u].Bad == "" {
@@ -278,6 +302,20 @@ func (c *checker) findGone(g *shows.Group, gs *GroupState) {
 			c.log("%s: no longer on its pages", s.ID)
 		}
 	}
+}
+
+// siteDown reports whether all the pages that list a group's shows failed in the last few days. That's
+// more likely an outage than the end of every show, even when the site says the pages don't exist.
+func (c *checker) siteDown(g *shows.Group, gs *GroupState) bool {
+	since := ""
+	for _, u := range g.Pages {
+		p := gs.Pages[u]
+		if p == nil || p.Bad == "" {
+			return false
+		}
+		since = max(since, p.Bad)
+	}
+	return since > c.daysAgo(badDays)
 }
 
 func titleText(d *page.Doc) string {

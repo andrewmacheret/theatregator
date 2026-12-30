@@ -28,6 +28,7 @@ const (
 	aiTries    = 3  // times the AI can fail on a change before we give up on it
 	aiWait     = 5  // days a change can wait for the AI before we say so
 	extraPages = 6  // newly linked pages to show the AI
+	newFirst   = 2  // groups nobody has read yet that the AI reads before the changes
 	posterDays = 7  // days before trying a broken picture again
 )
 
@@ -151,10 +152,7 @@ func (j *Job) Run() error {
 			j.Log("changed: %s %s", ch.URL, newsIn(ch))
 		}
 	}
-	// Longest wait first, and groups nobody has read yet last.
-	slices.SortStableFunc(queue, func(a, b *shows.Group) int {
-		return strings.Compare(turn(a, st), turn(b, st))
-	})
+	queue = inTurn(queue, st)
 	for i, g := range queue {
 		gs := st.Groups[g.ID]
 		if j.AI == nil || j.StopAI > 0 && j.Now().Sub(began) > j.StopAI {
@@ -204,11 +202,24 @@ func (j *Job) Run() error {
 	return errors.Join(mailErr, saveState(j.State, st))
 }
 
-func turn(g *shows.Group, st *State) string {
-	if g.Unread && st.Groups[g.ID].LastRead == "" {
-		return "9999"
+// inTurn puts the groups that have waited longest first. A few that nobody has read yet go before them,
+// or they'd never get a turn, and the rest of those go last.
+func inTurn(queue []*shows.Group, st *State) []*shows.Group {
+	var unread, changed []*shows.Group
+	for _, g := range queue {
+		if g.Unread && st.Groups[g.ID].LastRead == "" {
+			unread = append(unread, g)
+		} else {
+			changed = append(changed, g)
+		}
 	}
-	return st.Groups[g.ID].Since
+	for _, list := range [][]*shows.Group{unread, changed} {
+		slices.SortStableFunc(list, func(a, b *shows.Group) int {
+			return strings.Compare(st.Groups[a.ID].Since, st.Groups[b.ID].Since)
+		})
+	}
+	n := min(newFirst, len(unread))
+	return slices.Concat(unread[:n], changed, unread[n:])
 }
 
 func newsIn(c change) string {

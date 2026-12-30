@@ -62,6 +62,7 @@ type Client struct {
 	URL   string // for tests
 
 	models []string
+	down   map[string]bool // models that were overloaded or too slow in this run
 }
 
 type Reply struct {
@@ -205,8 +206,11 @@ func (c *Client) Ask(system, user string, schema any) (*Reply, error) {
 	}
 	last := ErrSpent
 	tried, refused := 0, 0
+	if c.down == nil || !slices.ContainsFunc(c.models, func(m string) bool { return u.usable(m) && !c.down[m] }) {
+		c.down = map[string]bool{} // they all failed, so give each another chance
+	}
 	for _, model := range c.models {
-		if !u.usable(model) {
+		if !u.usable(model) || c.down[model] {
 			continue
 		}
 		if u.Calls >= c.Limit {
@@ -238,6 +242,9 @@ func (c *Client) Ask(system, user string, schema any) (*Reply, error) {
 			refused++
 		case tooMany && daily.MatchString(err.Error()):
 			u.Spent[model] = true
+		case status == 0 || status >= 500 || errors.Is(err, context.DeadlineExceeded):
+			c.down[model] = true
+			continue
 		default:
 			continue
 		}

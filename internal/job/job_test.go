@@ -56,6 +56,10 @@ func (s *site) visit(t *testing.T, lines ...string) []change {
 	if len(lines) > 0 {
 		f = fetched{Doc: parse(t, lines...)}
 	}
+	return s.check(t, f)
+}
+
+func (s *site) check(t *testing.T, f fetched) []change {
 	s.problems = map[string]string{}
 	c := &checker{clock: newClock(noon.AddDate(0, 0, s.day)), pages: map[string]fetched{listing: f}, problems: s.problems, log: t.Logf}
 	s.day++
@@ -150,6 +154,89 @@ func TestGone(t *testing.T) {
 			t.Errorf("%d shows left, problems %q", n, s.problems)
 		}
 	})
+}
+
+// TestOutage has every page say it doesn't exist, then come back or stay away.
+func TestOutage(t *testing.T) {
+	full := []string{"Hamlet", "Macbeth", "Othello", "January 8 - 24, 2027", "Tickets", "Join us"}
+	for _, titles := range [][]string{{"Hamlet"}, {"Hamlet", "Macbeth", "Othello"}} {
+		s := newSite(titled(titles...))
+		down := func(days int) {
+			t.Helper()
+			for day := range days {
+				s.check(t, fetched{Err: "the page is gone", Missing: true})
+				if got, want := len(s.problems) > 0, day >= badDays; got != want {
+					t.Errorf("%d shows, day %d of an outage: problems %q", len(titles), day, s.problems)
+				}
+				if day < badDays && len(s.shown()) != len(titles) {
+					t.Errorf("%d shows, day %d of an outage: only %q left", len(titles), day, s.shown())
+				}
+			}
+		}
+		s.visit(t, full...)
+		down(badDays)
+		s.visit(t, full...)
+		if len(s.problems) > 0 || len(s.shown()) != len(titles) {
+			t.Errorf("after the outage: %q, problems %q", s.shown(), s.problems)
+		}
+		down(badDays + 2)
+	}
+}
+
+func TestLostRows(t *testing.T) {
+	const feed = "https://troupe.org/feed"
+	at := func(times ...string) *page.Doc {
+		d := &page.Doc{URL: feed, Feed: true}
+		for _, w := range times {
+			d.Events = append(d.Events, page.Event{Name: "Improv", Start: w})
+		}
+		return d
+	}
+	rows := []string{"2026-12-30T19:30", "2026-12-30T20:00", "2026-12-30T21:30"}
+	for _, tt := range []struct {
+		name string
+		feed *page.Doc
+		want bool
+	}{
+		{"no feed", nil, true},
+		{"the feed has them", at("2026-12-30 19:30:00", "2026-12-30 20:00:00", "2026-12-30 21:30:00"), true},
+		{"the feed never had two of them", at("2026-12-30 20:00:00", "2027-01-02 19:30:00"), false},
+		{"the feed ends before them", at("2026-12-26 20:00:00"), true},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			g := &shows.Group{ID: "troupe", Name: "The Troupe", Pages: []string{listing, feed}}
+			c := &checker{clock: newClock(noon), pages: map[string]fetched{feed: {Doc: tt.feed}}, problems: map[string]string{}}
+			p := &PageState{Rows: rows}
+			for range 2 {
+				c.countRows(g, listing, p, nil)
+			}
+			if got := len(c.problems) > 0; got != tt.want {
+				t.Errorf("problems %q", c.problems)
+			}
+		})
+	}
+}
+
+func TestTurns(t *testing.T) {
+	st := &State{Groups: map[string]*GroupState{}}
+	var queue []*shows.Group
+	for _, g := range []struct {
+		id, since, read string
+		unread          bool
+	}{
+		{"new 1", "2026-12-24", "", true}, {"changed today", "2026-12-24", "", false}, {"new 2", "2026-12-24", "", true},
+		{"changed first", "2026-12-20", "", false}, {"new 3", "2026-12-24", "", true}, {"was new", "2026-12-22", "2026-12-21", true},
+	} {
+		queue = append(queue, &shows.Group{ID: g.id, Unread: g.unread})
+		st.Groups[g.id] = &GroupState{Since: g.since, LastRead: g.read}
+	}
+	var got []string
+	for _, g := range inTurn(queue, st) {
+		got = append(got, g.ID)
+	}
+	if want := []string{"new 1", "new 2", "changed first", "was new", "changed today", "new 3"}; !slices.Equal(got, want) {
+		t.Errorf("got %q, want %q", got, want)
+	}
 }
 
 func TestBadPages(t *testing.T) {

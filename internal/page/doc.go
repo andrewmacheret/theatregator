@@ -21,6 +21,7 @@ type Doc struct {
 	Links  []Link   `json:"links,omitempty"`
 	Images []Link   `json:"images,omitempty"`
 	Events []Event  `json:"events,omitempty"`
+	Feed   bool     `json:"feed,omitempty"` // it's an event feed, so Events has every performance
 }
 
 type Link struct {
@@ -122,7 +123,8 @@ func (d *Doc) readFeed(v any) bool {
 			d.add(ev.Name + ": " + Visible(h))
 		}
 	}
-	return len(list) > 0
+	d.Feed = len(list) > 0
+	return d.Feed
 }
 
 // readPosts reads a list of posts from WordPress's own API, one line for each.
