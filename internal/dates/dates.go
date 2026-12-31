@@ -182,6 +182,15 @@ func Clocks(text string) map[string]bool {
 // Resolve picks the year for a date without one: from three months ago to 15 months from now,
 // and on the named weekday if there is one.
 func (m Mention) Resolve(today time.Time) (time.Time, bool) {
+	if ts := m.Possible(today); len(ts) > 0 {
+		return ts[0], true
+	}
+	return time.Time{}, false
+}
+
+// Possible lists every day a date could be, with the likeliest first. In December, "November 1" could be
+// last month or next season.
+func (m Mention) Possible(today time.Time) (out []time.Time) {
 	years := []int{today.Year(), today.Year() + 1, today.Year() - 1}
 	if m.Year > 0 {
 		years = []int{m.Year}
@@ -192,11 +201,11 @@ func (m Mention) Resolve(today time.Time) (time.Time, bool) {
 			continue
 		}
 		if m.Year > 0 {
-			return t, true
+			return []time.Time{t}
 		}
 		if (m.Weekday < 0 || int(t.Weekday()) == m.Weekday) && t.After(today.AddDate(0, -3, 0)) && t.Before(today.AddDate(0, 15, 0)) {
-			return t, true
+			out = append(out, t)
 		}
 	}
-	return time.Time{}, false
+	return out
 }

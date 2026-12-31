@@ -322,6 +322,7 @@ func TestAnswers(t *testing.T) {
 	lines := []string{
 		"Macbeth", "March 5 - 20, 2027", "Fridays and Saturdays at 7:30 PM", "A Scottish general is told he will be king.",
 		"Tickets $25", "Hamlet", "January 8 - 24, 2027", "SOLD OUT", "Othello is cancelled",
+		"November 1–6 | Fall Fest", "JAN", "1 - 2", "FRI - SAT", "BT Kingsley", "7:00PM",
 	}
 	for _, tt := range []struct {
 		name, answer string
@@ -334,6 +335,11 @@ func TestAnswers(t *testing.T) {
 		{"details that aren't on the page",
 			`{"title":"Macbeth","start":"2027-03-05","end":"2027-03-20","performances":["2027-03-05T19:30","2027-03-06T14:00","2027-03-07T19:30"],"price":"$40","description":"A thrilling tale of ambition.","sold_out":"yes","sold_out_quote":"all gone","page":1}`,
 			"Macbeth 2027-03-05 2027-03-20 [2027-03-05T19:30]  unknown ", 0},
+		{"a date without a year that could be last month",
+			`{"title":"Fall Fest","start":"2027-11-01","end":"2027-11-06","page":1}`, "Fall Fest 2027-11-01 2027-11-06 []  unknown ", 0},
+		{"a month and day on separate lines",
+			`{"title":"BT Kingsley","start":"2027-01-01","end":"2027-01-02","performances":["2027-01-01T19:00","2027-01-02T19:00"],"page":1}`,
+			"BT Kingsley 2027-01-01 2027-01-02 [2027-01-01T19:00 2027-01-02T19:00]  unknown ", 0},
 		{"a made-up title", `{"title":"King Lear","start":"2027-03-05","page":1}`, "", 1},
 		{"a made-up date", `{"title":"Macbeth","start":"2027-04-05","page":1}`, "", 1},
 		{"a show we have, sold out", `{"known_id":"troupe--hamlet","title":"Hamlet","sold_out":"yes","sold_out_quote":"SOLD OUT","page":1}`,

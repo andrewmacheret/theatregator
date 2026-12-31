@@ -256,6 +256,7 @@ type facts struct {
 var (
 	weekday  = regexp.MustCompile(`(?i)\b(sun|mon|tue|wed|thu|fri|sat)(?:s|day|sday|nesday|rsday|urday|urs?)?s?\b`)
 	number   = regexp.MustCompile(`\d+(?:\.\d\d)?`)
+	month    = regexp.MustCompile(`(?i)^(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?$`)
 	soldWord = regexp.MustCompile(`(?i)sold[\s-]?out|not available|wait ?list|no tickets`)
 	plain    = strings.NewReplacer("’", "'", "‘", "'", "“", `"`, "”", `"`, "–", "-", "—", "-", "\u00a0", " ")
 )
@@ -271,11 +272,15 @@ func (q *question) facts(today time.Time) *facts {
 	var b strings.Builder
 	for i, c := range q.pages {
 		b.WriteString(q.docs[i].Title + " ")
-		for _, l := range c.Lines {
+		for j, l := range c.Lines {
 			b.WriteString(l.Text)
 			b.WriteByte(' ')
-			for _, m := range dates.Find(l.Text) {
-				if t, ok := m.Resolve(today); ok {
+			text := l.Text
+			if month.MatchString(text) && j+1 < len(c.Lines) {
+				text += " " + c.Lines[j+1].Text // the day is often on its own line
+			}
+			for _, m := range dates.Find(text) {
+				for _, t := range m.Possible(today) {
 					f.days[t.Format(time.DateOnly)] = true
 					if m.Hour >= 0 {
 						f.clocks[t.Format("15:04")] = true

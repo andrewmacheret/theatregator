@@ -5027,7 +5027,25 @@
    "pages": [
     "https://porkfilled.com/"
    ],
-   "shows": []
+   "shows": [
+    {
+     "id": "pork-filled-productions--aapi-community-fall-fest",
+     "title": "AAPI Community Fall Fest",
+     "start": "2027-11-01",
+     "end": "2027-11-06",
+     "city": "Seattle",
+     "description": "Celebrate AAPI artistry with a showcase of AAPI arts this fall in song, comedy and more.",
+     "show_url": "https://porkfilled.com/pfps-2027-season/",
+     "sold_out": "unknown",
+     "types": [
+      "variety"
+     ],
+     "performed_by": "professional",
+     "source_urls": [
+      "https://porkfilled.com/pfps-2027-season/"
+     ]
+    }
+   ]
   },
   {
    "id": "pratidhwani",

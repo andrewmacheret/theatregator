@@ -59,6 +59,25 @@ func TestResolveYear(t *testing.T) {
 	}
 }
 
+func TestPossible(t *testing.T) {
+	today := time.Date(2026, 12, 31, 0, 0, 0, 0, Seattle)
+	for text, want := range map[string]string{
+		"November 1":       "2026-11-01 2027-11-01",
+		"Mon, November 1":  "2027-11-01",
+		"November 1, 2026": "2026-11-01",
+		"May 6":            "2027-05-06",
+		"February 30":      "",
+	} {
+		var got []string
+		for _, d := range Find(text)[0].Possible(today) {
+			got = append(got, d.Format(time.DateOnly))
+		}
+		if g := strings.Join(got, " "); g != want {
+			t.Errorf("%q: got %q, want %q", text, g, want)
+		}
+	}
+}
+
 func TestClocks(t *testing.T) {
 	got := Clocks("Shows at 7 & 9:30pm, Sundays 2 p.m., school matinee 10:30, brunch at noon")
 	for _, want := range []string{"19:00", "21:30", "14:00", "10:30", "12:00"} {
